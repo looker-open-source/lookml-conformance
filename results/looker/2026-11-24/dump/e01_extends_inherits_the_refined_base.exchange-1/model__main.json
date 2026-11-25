@@ -1,0 +1,37 @@
+{
+  "allowed_db_connection_names": [
+    "thelook",
+    "bigquery"
+  ],
+  "can": {
+    "certify": false,
+    "create": true,
+    "destroy": true,
+    "export_ossie": false,
+    "index": true,
+    "show": true,
+    "update": true,
+    "update_field_unlimited_db_connections": true
+  },
+  "explores": [
+    {
+      "description": null,
+      "group_label": "Main",
+      "hidden": false,
+      "label": "Orders",
+      "name": "orders"
+    },
+    {
+      "description": null,
+      "group_label": "Main",
+      "hidden": false,
+      "label": "Orders Ext",
+      "name": "orders_ext"
+    }
+  ],
+  "has_content": true,
+  "label": "Main",
+  "name": "main",
+  "project_name": "lookml_check",
+  "unlimited_db_connections": true
+}

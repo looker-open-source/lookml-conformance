@@ -2,17 +2,25 @@
   "id": "r12_refinement_without_a_base_view",
   "title": "A refinement of a view that does not exist creates no view",
   "rule": "A refinement whose base view is never defined does not create a view.",
-  "status": "provisional",
-  "provisional": {
-    "question": "Does Looker report an error or ignore the refinement? The suite only requires that no view named ghost or +ghost appears.",
-    "pinned_to": "node-lookml-parser 9.1.0"
-  },
+  "status": "confirmed",
+  "basis": [
+    "observation"
+  ],
   "citations": [
     {
       "url": "https://docs.cloud.google.com/looker/docs/lookml-refinements#using_refinements_in_your_lookml_project",
       "quote": "The Looker IDE will give you warnings if you try to refine an object that is not included."
     }
   ],
+  "observations": [
+    {
+      "looker_version": "26.24.0",
+      "date": "2026-11-24",
+      "finding": "Looker did not create a ghost view and reported two validator errors (Undefined view 'ghost' referenced in refinement; Could not find a view named \"ghost\" to extend), rejecting explore orders (HTTP 404). Variant s4-r12b (adding explore: ghost {}) also rejected explore ghost with Unknown view \"ghost\".",
+      "evidence": "results/looker/2026-11-24/dump/r12_refinement_without_a_base_view"
+    }
+  ],
+  "invalid_in_looker": true,
   "expect": {
     "models": {
       "m": {

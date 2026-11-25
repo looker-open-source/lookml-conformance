@@ -2,11 +2,10 @@
   "id": "i02_nested_include_expands_in_place",
   "title": "A nested include is expanded where its include statement appears",
   "rule": "A file included by an included file is applied at the position of its include statement, before the including file's own declarations.",
-  "status": "provisional",
-  "provisional": {
-    "question": "Where do the declarations of a nested include land in the include order? node-lookml-parser places them after the including file's own declarations (m1 resolves b).",
-    "pinned_to": "DataHub test fixture metadata-ingestion/tests/integration/looker/lookml/lkml_refinement_samples/sample1"
-  },
+  "status": "confirmed",
+  "basis": [
+    "observation"
+  ],
   "citations": [
     {
       "url": "https://docs.cloud.google.com/looker/docs/importing-projects#including_files_that_include_other_files",
@@ -17,9 +16,23 @@
       "quote": "LookML refinements leverage the order of includes"
     }
   ],
+  "observations": [
+    {
+      "looker_version": "26.24.0",
+      "date": "2026-11-24",
+      "finding": "Looker resolved m1.orders to a and m2.orders to c across all three file-order layouts with no validator errors, confirming that nested includes expand in place before the including file's own declarations.",
+      "evidence": "results/looker/2026-11-24/dump/i02_nested_include_expands_in_place"
+    }
+  ],
   "order_variants": [
-    ["ra.view.lkml", "rb.view.lkml"],
-    ["rb.view.lkml", "rc.view.lkml"]
+    [
+      "ra.view.lkml",
+      "rb.view.lkml"
+    ],
+    [
+      "rb.view.lkml",
+      "rc.view.lkml"
+    ]
   ],
   "expect": {
     "models": {

@@ -1,0 +1,105 @@
+{
+  "computation_time": 0.04102182388305664,
+  "errors": [
+    {
+      "code": "",
+      "explore": "ghost",
+      "field_name": null,
+      "file_path": "lookml_check/m.model.lkml",
+      "help_url": "https://docs.cloud.google.com/looker/docs/r/develop/unknown-view-for-explore?version=26.24",
+      "kind": "error",
+      "line_number": 6,
+      "message": "Unknown view \"ghost\".",
+      "model_id": "m",
+      "params": {
+        "__NO_VALIDATE": false,
+        "active_field_name": null,
+        "field_name": null,
+        "ignored": false,
+        "level": "error",
+        "transient_or_configuration": false,
+        "userland": false
+      },
+      "sanitized_message": "Unknown view \"(?)\".",
+      "severity": "error"
+    },
+    {
+      "code": "",
+      "explore": "ghost",
+      "field_name": null,
+      "file_path": "lookml_check/m.model.lkml",
+      "help_url": "https://docs.cloud.google.com/looker/docs/r/develop/unknown-view-referenced-by-explore?version=26.24",
+      "kind": "error",
+      "line_number": 6,
+      "message": "Unknown view \"ghost\" referenced by explore \"ghost\"",
+      "model_id": "m",
+      "params": {
+        "__NO_VALIDATE": false,
+        "active_field_name": null,
+        "field_name": null,
+        "ignored": false,
+        "level": "warning",
+        "transient_or_configuration": false,
+        "userland": false
+      },
+      "sanitized_message": "Unknown view \"(?)\" referenced by explore \"(?)\"",
+      "severity": "warning"
+    },
+    {
+      "code": "",
+      "explore": null,
+      "field_name": null,
+      "file_path": "lookml_check/r.view.lkml",
+      "help_url": "",
+      "kind": "error",
+      "line_number": 1,
+      "message": "Undefined view 'ghost' referenced in refinement",
+      "model_id": "m",
+      "params": {
+        "__NO_VALIDATE": false,
+        "active_field_name": null,
+        "field_name": null,
+        "ignored": false,
+        "level": "error",
+        "transient_or_configuration": false,
+        "userland": false
+      },
+      "sanitized_message": "Undefined view 'ghost' referenced in refinement",
+      "severity": "error"
+    },
+    {
+      "code": "",
+      "explore": null,
+      "field_name": null,
+      "file_path": "lookml_check/m.model.lkml",
+      "help_url": "",
+      "kind": "error",
+      "line_number": 6,
+      "message": "Explore name must match a view name, or the explore must provide a 'from:' or 'view_name:' property",
+      "model_id": null,
+      "params": {
+        "level": "error"
+      },
+      "sanitized_message": "Explore name must match a view name, or the explore must provide a 'from:' or 'view_name:' property",
+      "severity": "error"
+    },
+    {
+      "code": "",
+      "explore": null,
+      "field_name": null,
+      "file_path": "lookml_check/r.view.lkml",
+      "help_url": "",
+      "kind": "error",
+      "line_number": 1,
+      "message": "Could not find a view named \"ghost\" to extend, possible missing include in view file.",
+      "model_id": null,
+      "params": {
+        "level": "error"
+      },
+      "sanitized_message": "Could not find a view named \"ghost\" to extend, possible missing include in view file.",
+      "severity": "error"
+    }
+  ],
+  "models_not_validated": [],
+  "project_digest": "85dd91ad1d853a4a812abec3d1081377557b88fd"
+}

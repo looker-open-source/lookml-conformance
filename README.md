@@ -21,12 +21,12 @@ Results and case explorer: https://looker-open-source.github.io/lookml-conforman
 
 Released versions, scored on 2026-10-20 on macOS (APFS) ([full scorecard](results/latest.md)):
 
-| Tool | Version | Confirmed | Provisional | All |
-| --- | --- | ---: | ---: | ---: |
-| [node-lookml-parser](https://github.com/fabio-looker/node-lookml-parser) | `lookml-parser` 9.1.0 | 19 / 24 | 8 / 11 | **27 / 35** |
-| [Dagster](https://github.com/dagster-io/dagster) | `dagster-looker` 0.29.25 | 14 / 29 | 7 / 11 | **21 / 40** |
-| [DataHub](https://github.com/datahub-project/datahub) | `acryl-datahub[lookml]` 1.7.0.14 | 12 / 25 | 3 / 10 | **15 / 35** |
-| [OpenMetadata](https://github.com/open-metadata/OpenMetadata) | `openmetadata-ingestion[looker]` 2.0.5.0 | 6 / 25 | 1 / 10 | **7 / 35** |
+| Tool | Version | Confirmed | All |
+| --- | --- | ---: | ---: |
+| [node-lookml-parser](https://github.com/fabio-looker/node-lookml-parser) | `lookml-parser` 9.1.0 | 27 / 35 | **27 / 35** |
+| [Dagster](https://github.com/dagster-io/dagster) | `dagster-looker` 0.29.25 | 21 / 40 | **21 / 40** |
+| [DataHub](https://github.com/datahub-project/datahub) | `acryl-datahub[lookml]` 1.7.0.14 | 15 / 35 | **15 / 35** |
+| [OpenMetadata](https://github.com/open-metadata/OpenMetadata) | `openmetadata-ingestion[looker]` 2.0.5.0 | 7 / 35 | **7 / 35** |
 
 A case applies to a tool only when the tool emits what the case checks:
 
@@ -125,11 +125,7 @@ the Looker documentation it comes from, and lists the expected resolution per mo
 }
 ```
 
-Cases are **confirmed** when the expectation follows from the quoted documentation (29 cases) and
-**provisional** when the documentation leaves the behavior open (11 cases). A provisional case states
-the open question and names the public source its expectation is pinned to, until it is checked on
-a Looker instance, which the [Looker adapter](docs/looker-adapter.md) does through the Looker API
-([procedure](docs/confirming-provisional-cases.md)).
+All 40 cases are **confirmed**: 29 follow directly from the quoted Looker documentation (`basis: ["documentation"]`), and the remaining 11 cover behavior the documentation leaves open and were verified against Looker `26.24.0` (`basis: ["observation"]`, [notes](results/looker/2026-11-24/NOTES.md)) through the [Looker adapter](docs/looker-adapter.md) ([procedure](docs/confirming-provisional-cases.md)).
 `lookml-conformance check-citations` fetches every cited page and fails if a
 quote is no longer on it.
 

@@ -4,12 +4,12 @@
 
 ## Summary (passed / applicable)
 
-| Tool | Version | confirmed | provisional | All |
-| --- | --- | --- | --- | --- |
-| node-lookml-parser | `9.1.0` | 19 / 24 | 8 / 11 | **27 / 35** |
-| OpenMetadata | `2.0.5.0` | 6 / 25 | 1 / 10 | **7 / 35** |
-| DataHub | `1.7.0.14` | 12 / 25 | 3 / 10 | **15 / 35** |
-| Dagster | `0.29.25` | 14 / 29 | 7 / 11 | **21 / 40** |
+| Tool | Version | confirmed | All |
+| --- | --- | --- | --- |
+| node-lookml-parser | `9.1.0` | 27 / 35 | **27 / 35** |
+| OpenMetadata | `2.0.5.0` | 7 / 35 | **7 / 35** |
+| DataHub | `1.7.0.14` | 15 / 35 | **15 / 35** |
+| Dagster | `0.29.25` | 21 / 40 | **21 / 40** |
 
 ## Results
 
@@ -20,25 +20,25 @@
 | `r03_two_models_refine_one_view_differently` | confirmed | ✅ | ❌ | ❌ | ❌ |
 | `r04_later_include_wins` | confirmed | ✅ | ❌ | ❌ | ❌ |
 | `r05_last_refinement_in_file_wins` | confirmed | ✅ | ❌ | ❌ | ✅ |
-| `r06_refinement_included_before_its_base` | provisional | ✅ | ❌ | ❌ | ✅ |
-| `r07_field_refinement_keeps_unset_parameters` | provisional | ✅ | ❌ | ✅ | ❌ |
+| `r06_refinement_included_before_its_base` | confirmed | ✅ | ❌ | ❌ | ✅ |
+| `r07_field_refinement_keeps_unset_parameters` | confirmed | ✅ | ❌ | ✅ | ❌ |
 | `r08_refinement_adds_fields` | confirmed | ✅ | ❌ | ✅ | ✅ |
 | `r09_field_filters_are_additive` | confirmed | ❌ | N/A | N/A | ❌ |
-| `r10_final_refinement_blocks_later_ones` | provisional | ❌ | ❌ | ❌ | ❌ |
-| `r11_derived_table_refined_parameter_by_parameter` | provisional | ✅ | N/A | N/A | ✅ |
-| `r12_refinement_without_a_base_view` | provisional | ✅ | ❌ | ✅ | ✅ |
+| `r10_final_refinement_blocks_later_ones` | confirmed | ❌ | ❌ | ❌ | ❌ |
+| `r11_derived_table_refined_parameter_by_parameter` | confirmed | ✅ | N/A | N/A | ✅ |
+| `r12_refinement_without_a_base_view` | confirmed | ✅ | ❌ | ✅ | ✅ |
 | `r13_dimension_group_timeframes_override` | confirmed | ✅ | N/A | N/A | ❌ |
 | `r14_refinement_in_the_model_file` | confirmed | ✅ | ❌ | ❌ | ❌ |
-| `i01_wildcard_include_applies_in_path_order` | provisional | ✅ | ❌ | ❌ | ✅ |
-| `i02_nested_include_expands_in_place` | provisional | ❌ | ❌ | ❌ | ❌ |
-| `i03_file_included_twice_keeps_first_position` | provisional | ✅ | ❌ | ❌ | ❌ |
+| `i01_wildcard_include_applies_in_path_order` | confirmed | ✅ | ❌ | ❌ | ✅ |
+| `i02_nested_include_expands_in_place` | confirmed | ❌ | ❌ | ❌ | ❌ |
+| `i03_file_included_twice_keeps_first_position` | confirmed | ✅ | ❌ | ❌ | ❌ |
 | `i04_relative_include_resolves_from_the_including_file` | confirmed | ✅ | ❌ | ❌ | ✅ |
 | `i05_project_wildcards_do_not_reach_imported_projects` | confirmed | ❌ | ✅ | ✅ | ❌ |
 | `i06_imported_project_view_can_be_refined` | confirmed | ✅ | ❌ | ❌ | ✅ |
 | `i07_absolute_include_inside_an_imported_project` | confirmed | ✅ | ❌ | ✅ | ❌ |
-| `i08_include_cycle_terminates` | provisional | ✅ | ❌ | ❌ | ✅ |
+| `i08_include_cycle_terminates` | confirmed | ✅ | ❌ | ❌ | ✅ |
 | `i09_dashboard_files_are_not_views` | confirmed | ✅ | ✅ | ✅ | ✅ |
-| `e01_extends_inherits_the_refined_base` | provisional | ✅ | ❌ | ❌ | ✅ |
+| `e01_extends_inherits_the_refined_base` | confirmed | ✅ | ❌ | ❌ | ✅ |
 | `e02_extends_is_additive_under_refinement` | confirmed | ✅ | ❌ | ❌ | ❌ |
 | `e03_multiple_extends_last_listed_wins` | confirmed | ✅ | ❌ | ❌ | ✅ |
 | `e04_child_overrides_extended_bases` | confirmed | ✅ | ❌ | ❌ | ❌ |
@@ -52,17 +52,17 @@
 | `l03_derived_table_reads_a_table_and_a_view` | confirmed | N/A | ❌ | ✅ | ❌ |
 | `l04_reference_follows_the_refined_table` | confirmed | N/A | ❌ | ❌ | ✅ |
 | `l05_native_derived_table_reads_its_explore` | confirmed | N/A | ❌ | ✅ | ❌ |
-| `p01_single_semicolon_inside_sql_block` | provisional | ❌ | ✅ | ✅ | ✅ |
+| `p01_single_semicolon_inside_sql_block` | confirmed | ❌ | ✅ | ✅ | ✅ |
 | `p02_hash_inside_sql_block_is_not_lookml_comment` | confirmed | ✅ | ✅ | ✅ | ✅ |
 | `p03_named_fields_errors_and_info` | confirmed | ❌ | ✅ | ✅ | ✅ |
 
 ## Failure details
 
-- `r01_refinement_overrides_sql_table_name` · **OpenMetadata**: ecommerce.orders.sql_table_name: expected 'analytics.orders_clean', got 'raw.orders'; ecommerce.orders.fields: expected ['id', 'status'], got ['id']; views that must not exist were exposed: ['+orders']
-- `r01_refinement_overrides_sql_table_name` · **DataHub**: ecommerce.orders.sql_table_name: expected 'analytics.orders_clean', got 'raw.orders'
-- `r02_refinement_in_non_view_file` · **OpenMetadata**: ecommerce.orders.sql_table_name: expected 'analytics.orders_clean', got 'raw.orders'
-- `r02_refinement_in_non_view_file` · **DataHub**: ecommerce.orders.sql_table_name: expected 'analytics.orders_clean', got 'raw.orders'
-- `r02_refinement_in_non_view_file` · **Dagster**: ecommerce.orders.sql_table_name: expected 'analytics.orders_clean', got 'raw.orders'
+- `r01_refinement_overrides_sql_table_name` · **OpenMetadata**: m.orders.sql_table_name: expected 'analytics.orders_clean', got 'raw.orders'; m.orders.fields: expected ['id', 'status'], got ['id']; views that must not exist were exposed: ['+orders']
+- `r01_refinement_overrides_sql_table_name` · **DataHub**: m.orders.sql_table_name: expected 'analytics.orders_clean', got 'raw.orders'
+- `r02_refinement_in_non_view_file` · **OpenMetadata**: m.orders.sql_table_name: expected 'analytics.orders_clean', got 'raw.orders'
+- `r02_refinement_in_non_view_file` · **DataHub**: m.orders.sql_table_name: expected 'analytics.orders_clean', got 'raw.orders'
+- `r02_refinement_in_non_view_file` · **Dagster**: m.orders.sql_table_name: expected 'analytics.orders_clean', got 'raw.orders'
 - `r03_two_models_refine_one_view_differently` · **OpenMetadata**: main.orders.sql_table_name: expected 'analytics.orders_clean', got 'raw.orders'; scratch.orders.sql_table_name: expected 'scratch.orders_test', got 'raw.orders'; views that must not exist were exposed: ['+orders']
 - `r03_two_models_refine_one_view_differently` · **DataHub**: main.orders.sql_table_name: expected 'analytics.orders_clean', got 'raw.orders'; scratch.orders.sql_table_name: expected 'scratch.orders_test', got 'raw.orders'
 - `r03_two_models_refine_one_view_differently` · **Dagster**: main.orders.sql_table_name: expected 'analytics.orders_clean', got 'scratch.orders_test'
@@ -84,9 +84,9 @@
 - `r10_final_refinement_blocks_later_ones` · **Dagster**: as written: pass; r_final.view.lkml and r_later.view.lkml exchanged: m.orders.sql_table_name: expected 'a.final', got 'b.later'
 - `r12_refinement_without_a_base_view` · **OpenMetadata**: views that must not exist were exposed: ['+ghost']
 - `r13_dimension_group_timeframes_override` · **Dagster**: m.orders.created.type: expected 'time', got None; m.orders.created.sql: expected '${TABLE}.created_at', got None
-- `r14_refinement_in_the_model_file` · **OpenMetadata**: ecommerce.orders.sql_table_name: expected 'analytics.orders_clean', got 'raw.orders'; ecommerce.orders.fields: expected ['id', 'status'], got ['id']
-- `r14_refinement_in_the_model_file` · **DataHub**: ecommerce.orders.sql_table_name: expected 'analytics.orders_clean', got 'raw.orders'; ecommerce.orders.fields: expected ['id', 'status'], got ['id']
-- `r14_refinement_in_the_model_file` · **Dagster**: ecommerce.orders.sql_table_name: expected 'analytics.orders_clean', got 'raw.orders'; ecommerce.orders.fields: expected ['id', 'status'], got ['id']
+- `r14_refinement_in_the_model_file` · **OpenMetadata**: m.orders.sql_table_name: expected 'analytics.orders_clean', got 'raw.orders'; m.orders.fields: expected ['id', 'status'], got ['id']
+- `r14_refinement_in_the_model_file` · **DataHub**: m.orders.sql_table_name: expected 'analytics.orders_clean', got 'raw.orders'; m.orders.fields: expected ['id', 'status'], got ['id']
+- `r14_refinement_in_the_model_file` · **Dagster**: m.orders.sql_table_name: expected 'analytics.orders_clean', got 'raw.orders'; m.orders.fields: expected ['id', 'status'], got ['id']
 - `i01_wildcard_include_applies_in_path_order` · **OpenMetadata**: m.orders.sql_table_name: expected 'from_b', got 'raw.orders'
 - `i01_wildcard_include_applies_in_path_order` · **DataHub**: m.orders.sql_table_name: expected 'from_b', got 'raw.orders'
 - `i02_nested_include_expands_in_place` · **node-lookml-parser**: m1.orders.sql_table_name: expected 'a', got 'b'

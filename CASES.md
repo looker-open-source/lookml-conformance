@@ -11,15 +11,15 @@ expectation is pinned to.
 
 | Category | Cases | Confirmed | Provisional |
 | --- | ---: | ---: | ---: |
-| [Refinements](#refinements) | 14 | 9 | 5 |
-| [Includes](#includes) | 9 | 5 | 4 |
-| [Extends](#extends) | 4 | 3 | 1 |
+| [Refinements](#refinements) | 14 | 14 | 0 |
+| [Includes](#includes) | 9 | 9 | 0 |
+| [Extends](#extends) | 4 | 4 | 0 |
 | [Model scope](#model-scope) | 1 | 1 | 0 |
 | [Explores](#explores) | 2 | 2 | 0 |
 | [Constants](#constants) | 2 | 2 | 0 |
 | [Lineage](#lineage) | 5 | 5 | 0 |
-| [Syntax](#syntax) | 3 | 2 | 1 |
-| **Total** | 40 | 29 | 11 |
+| [Syntax](#syntax) | 3 | 3 | 0 |
+| **Total** | 40 | 40 | 0 |
 
 ## Refinements
 
@@ -85,7 +85,7 @@ Files: [`case.json`](cases/refinements/r05_last_refinement_in_file_wins/case.jso
 
 ### `r06_refinement_included_before_its_base`
 
-**A refinement whose file is included before the base view still applies.** *provisional*
+**A refinement whose file is included before the base view still applies.** *confirmed · observation*
 
 Rule: A refinement applies even when the model includes the refining file before the file that defines the view.
 
@@ -95,15 +95,13 @@ Rule: A refinement applies even when the model includes the refining file before
 
 File order: also run with the contents of these files exchanged: `orders.view.lkml` and `r.view.lkml`. The case passes only if it passes in every layout.
 
-Open question: The refining file does not include the base view, which the documentation requires and the IDE warns about. Only the model includes both, refinement first. Does Looker still apply the refinement?
-
-Pinned to: node-lookml-parser 9.1.0
+Observed on Looker 26.24.0 (2026-11-24): Looker resolved orders to refined in both file-order layouts. The validator reported an error on r.view.lkml: Could not find a view named "orders" to extend, possible missing include in view file. Evidence: [`results/looker/2026-11-24/dump/r06_refinement_included_before_its_base`](results/looker/2026-11-24/dump/r06_refinement_included_before_its_base)
 
 Files: [`case.json`](cases/refinements/r06_refinement_included_before_its_base/case.json) · [`project/`](cases/refinements/r06_refinement_included_before_its_base/project)
 
 ### `r07_field_refinement_keeps_unset_parameters`
 
-**Refining a field changes only the parameters the refinement sets.** *provisional*
+**Refining a field changes only the parameters the refinement sets.** *confirmed · observation*
 
 Rule: Refining an existing field overrides the parameters the refinement sets and keeps the others.
 
@@ -113,9 +111,7 @@ Rule: Refining an existing field overrides the parameters the refinement sets an
 
 Why: A refinement overrides the settings it contains. The case reads that as overriding only the parameters the refinement sets, so the field keeps the others; the documentation's example does not show it.
 
-Open question: The documentation's example refines hidden on a dimension that sets nothing else, so it does not show what happens to the parameters a field refinement leaves unset. When a refinement sets only label on a dimension, does the dimension keep its type and sql?
-
-Pinned to: node-lookml-parser 9.1.0
+Observed on Looker 26.24.0 (2026-11-24): Looker kept type number and sql ${TABLE}.id on orders.id while applying label Order ID, generating SELECT orders.id FROM raw.orders with no validator errors. Evidence: [`results/looker/2026-11-24/dump/r07_field_refinement_keeps_unset_parameters`](results/looker/2026-11-24/dump/r07_field_refinement_keeps_unset_parameters)
 
 Files: [`case.json`](cases/refinements/r07_field_refinement_keeps_unset_parameters/case.json) · [`project/`](cases/refinements/r07_field_refinement_keeps_unset_parameters/project)
 
@@ -147,7 +143,7 @@ Files: [`case.json`](cases/refinements/r09_field_filters_are_additive/case.json)
 
 ### `r10_final_refinement_blocks_later_ones`
 
-**After a refinement with final: yes, a later refinement must not change the view.** *provisional*
+**After a refinement with final: yes, a later refinement must not change the view.** *confirmed · observation*
 
 Rule: final: yes on a refinement stops any later refinement of the same view from applying.
 
@@ -157,9 +153,7 @@ Why: Looker rejects the project with a LookML error. A tool may report an error 
 
 File order: also run with the contents of these files exchanged: `r_final.view.lkml` and `r_later.view.lkml`. The case passes only if it passes in every layout.
 
-Open question: Looker reports a LookML error for a refinement applied after one with final: yes. Does Looker still resolve the view, and if so to which table? Until that is checked, the case accepts an error for the view or the final refinement's table, and fails a tool that applies the later refinement.
-
-Pinned to: this suite's reading of the final: yes documentation; no tool or public fixture produces it yet
+Observed on Looker 26.24.0 (2026-11-24): Looker rejected explore orders (HTTP 404) in both file-order layouts and reported two errors: Refinement not applied to view 'orders' because it was marked final, and Finalized view 'orders' did not allow further refinement. Variant s4-r10b (final refinement included last) validated cleanly and resolved to a.final. Evidence: [`results/looker/2026-11-24/dump/r10_final_refinement_blocks_later_ones`](results/looker/2026-11-24/dump/r10_final_refinement_blocks_later_ones)
 
 Looker rejects this project. Tools may report an error but must not produce the forbidden result.
 
@@ -167,7 +161,7 @@ Files: [`case.json`](cases/refinements/r10_final_refinement_blocks_later_ones/ca
 
 ### `r11_derived_table_refined_parameter_by_parameter`
 
-**Refining a derived_table adds parameters without dropping its SQL.** *provisional*
+**Refining a derived_table adds parameters without dropping its SQL.** *confirmed · observation*
 
 Rule: A refinement of derived_table merges the sub-parameters it sets into the base derived_table.
 
@@ -179,23 +173,21 @@ Rule: A refinement of derived_table merges the sub-parameters it sets into the b
 
 Why: The documentation recommends refinements for adding to persistent derived tables, and its additive list names derived table sub-parameters, which suggests that derived_table is merged parameter by parameter rather than replaced as a whole. The expectation follows that reading.
 
-Open question: The documentation lists bind_filters, dev_filters, filters and sorts as additive derived table parameters, and says refinements of a PDT's view do not create a new copy of the table. It does not say whether refining derived_table with only datagroup_trigger keeps the base view's sql. Does it?
-
-Pinned to: node-lookml-parser 9.1.0 and dagster-looker 0.29.25, which merge derived_table parameter by parameter
+Observed on Looker 26.24.0 (2026-11-24): Looker attached datagroup_trigger: daily to orders's derived_table (reporting Invalid datagroup_trigger daily at orders.view.lkml:2 because the minimal model does not declare datagroup: daily). With datagroup: daily declared (variant s4-r11-dg), Looker kept the base SQL SELECT id FROM raw.orders while applying the datagroup_trigger. Evidence: [`results/looker/2026-11-24/dump/r11_derived_table_refined_parameter_by_parameter`](results/looker/2026-11-24/dump/r11_derived_table_refined_parameter_by_parameter)
 
 Files: [`case.json`](cases/refinements/r11_derived_table_refined_parameter_by_parameter/case.json) · [`project/`](cases/refinements/r11_derived_table_refined_parameter_by_parameter/project)
 
 ### `r12_refinement_without_a_base_view`
 
-**A refinement of a view that does not exist creates no view.** *provisional*
+**A refinement of a view that does not exist creates no view.** *confirmed · observation*
 
 Rule: A refinement whose base view is never defined does not create a view.
 
 > The Looker IDE will give you warnings if you try to refine an object that is not included.<br>[lookml-refinements#using_refinements_in_your_lookml_project](https://docs.cloud.google.com/looker/docs/lookml-refinements#using_refinements_in_your_lookml_project)
 
-Open question: Does Looker report an error or ignore the refinement? The suite only requires that no view named ghost or +ghost appears.
+Observed on Looker 26.24.0 (2026-11-24): Looker did not create a ghost view and reported two validator errors (Undefined view 'ghost' referenced in refinement; Could not find a view named "ghost" to extend), rejecting explore orders (HTTP 404). Variant s4-r12b (adding explore: ghost {}) also rejected explore ghost with Unknown view "ghost". Evidence: [`results/looker/2026-11-24/dump/r12_refinement_without_a_base_view`](results/looker/2026-11-24/dump/r12_refinement_without_a_base_view)
 
-Pinned to: node-lookml-parser 9.1.0
+Looker rejects this project. Tools may report an error but must not produce the forbidden result.
 
 Files: [`case.json`](cases/refinements/r12_refinement_without_a_base_view/case.json) · [`project/`](cases/refinements/r12_refinement_without_a_base_view/project)
 
@@ -231,23 +223,21 @@ Files: [`case.json`](cases/refinements/r14_refinement_in_the_model_file/case.jso
 
 ### `i01_wildcard_include_applies_in_path_order`
 
-**Files matched by a wildcard include are applied in path order.** *provisional*
+**Files matched by a wildcard include are applied in path order.** *confirmed · observation*
 
-Rule: Refinement files matched by one wildcard include apply in lexical path order.
+Rule: Refinement files matched by one wildcard include apply in byte-lexical (case-sensitive ASCII) path order.
 
 > But with refinements in particular, using wildcards in your includes is not recommended.<br>[lookml-refinements#order](https://docs.cloud.google.com/looker/docs/lookml-refinements#order)
 
 > does not allow you to control the order in which each file is included<br>[param-model-include#wildcard_examples](https://docs.cloud.google.com/looker/docs/reference/param-model-include#wildcard_examples)
 
-Open question: The documentation discourages wildcards with refinements and says their order cannot be controlled. Which order does Looker use?
-
-Pinned to: node-lookml-parser 9.1.0 (lexical path order)
+Observed on Looker 26.24.0 (2026-11-24): Looker resolved orders to from_b with no validator errors. Variant s4-i01b (renaming b_r.view.lkml to B_r.view.lkml) resolved to from_a, showing byte-lexical (ASCII) order where B_r sorts before a_r. Evidence: [`results/looker/2026-11-24/dump/i01_wildcard_include_applies_in_path_order`](results/looker/2026-11-24/dump/i01_wildcard_include_applies_in_path_order)
 
 Files: [`case.json`](cases/includes/i01_wildcard_include_applies_in_path_order/case.json) · [`project/`](cases/includes/i01_wildcard_include_applies_in_path_order/project)
 
 ### `i02_nested_include_expands_in_place`
 
-**A nested include is expanded where its include statement appears.** *provisional*
+**A nested include is expanded where its include statement appears.** *confirmed · observation*
 
 Rule: A file included by an included file is applied at the position of its include statement, before the including file's own declarations.
 
@@ -257,15 +247,13 @@ Rule: A file included by an included file is applied at the position of its incl
 
 File order: also run with the contents of these files exchanged: `ra.view.lkml` and `rb.view.lkml`; `rb.view.lkml` and `rc.view.lkml`. The case passes only if it passes in every layout.
 
-Open question: Where do the declarations of a nested include land in the include order? node-lookml-parser places them after the including file's own declarations (m1 resolves b).
-
-Pinned to: DataHub test fixture metadata-ingestion/tests/integration/looker/lookml/lkml_refinement_samples/sample1
+Observed on Looker 26.24.0 (2026-11-24): Looker resolved m1.orders to a and m2.orders to c across all three file-order layouts with no validator errors, confirming that nested includes expand in place before the including file's own declarations. Evidence: [`results/looker/2026-11-24/dump/i02_nested_include_expands_in_place`](results/looker/2026-11-24/dump/i02_nested_include_expands_in_place)
 
 Files: [`case.json`](cases/includes/i02_nested_include_expands_in_place/case.json) · [`project/`](cases/includes/i02_nested_include_expands_in_place/project)
 
 ### `i03_file_included_twice_keeps_first_position`
 
-**Including the same file twice does not move it to the later position.** *provisional*
+**Including the same file twice does not move it to the later position.** *confirmed · observation*
 
 Rule: A file is applied once, at the position of its first include.
 
@@ -273,9 +261,7 @@ Rule: A file is applied once, at the position of its first include.
 
 File order: also run with the contents of these files exchanged: `ra.view.lkml` and `rb.view.lkml`. The case passes only if it passes in every layout.
 
-Open question: Does a second include of the same file move its refinements to the later position?
-
-Pinned to: node-lookml-parser 9.1.0
+Observed on Looker 26.24.0 (2026-11-24): Looker resolved orders to a in both file-order layouts with no validator errors, confirming that a second include of the same file does not move it to the later position. Evidence: [`results/looker/2026-11-24/dump/i03_file_included_twice_keeps_first_position`](results/looker/2026-11-24/dump/i03_file_included_twice_keeps_first_position)
 
 Files: [`case.json`](cases/includes/i03_file_included_twice_keeps_first_position/case.json) · [`project/`](cases/includes/i03_file_included_twice_keeps_first_position/project)
 
@@ -335,7 +321,7 @@ Files: [`case.json`](cases/includes/i07_absolute_include_inside_an_imported_proj
 
 ### `i08_include_cycle_terminates`
 
-**Mutually including files are processed once each.** *provisional*
+**Mutually including files are processed once each.** *confirmed · observation*
 
 Rule: Files that include each other are each processed once and resolution terminates.
 
@@ -343,9 +329,7 @@ Rule: Files that include each other are each processed once and resolution termi
 
 File order: also run with the contents of these files exchanged: `a.view.lkml` and `b.view.lkml`. The case passes only if it passes in every layout.
 
-Open question: Looker's resulting order for mutually including files is not documented, and the tool must terminate either way. The expectation b also depends on r06's open question: the model includes a.view.lkml, which includes b.view.lkml before it defines orders, so the refinement in b can be read before the view it refines. If Looker does not apply a refinement read before its base view, orders resolves to raw.orders.
-
-Pinned to: node-lookml-parser 9.1.0
+Observed on Looker 26.24.0 (2026-11-24): Looker terminated the include cycle without errors or warnings and resolved orders to b in both file-order layouts. Evidence: [`results/looker/2026-11-24/dump/i08_include_cycle_terminates`](results/looker/2026-11-24/dump/i08_include_cycle_terminates)
 
 Files: [`case.json`](cases/includes/i08_include_cycle_terminates/case.json) · [`project/`](cases/includes/i08_include_cycle_terminates/project)
 
@@ -365,7 +349,7 @@ Files: [`case.json`](cases/includes/i09_dashboard_files_are_not_views/case.json)
 
 ### `e01_extends_inherits_the_refined_base`
 
-**A view that extends a refined view inherits the refinement.** *provisional*
+**A view that extends a refined view inherits the refinement.** *confirmed · observation*
 
 Rule: A view that extends another view inherits that view's refinements in the same model.
 
@@ -375,9 +359,7 @@ Rule: A view that extends another view inherits that view's refinements in the s
 
 File order: also run with the contents of these files exchanged: `views/ext.view.lkml` and `views/refine.view.lkml`. The case passes only if it passes in every layout.
 
-Open question: The documentation does not say whether extends copies a view before or after its refinements are applied.
-
-Pinned to: node-lookml-parser 9.1.0
+Observed on Looker 26.24.0 (2026-11-24): Looker resolved both orders and orders_ext to analytics.orders_clean with fields extra and id and no validator errors. Variant s4-e01b (refinement included after ext.view.lkml) also resolved orders_ext to analytics.orders_clean. Evidence: [`results/looker/2026-11-24/dump/e01_extends_inherits_the_refined_base`](results/looker/2026-11-24/dump/e01_extends_inherits_the_refined_base)
 
 Files: [`case.json`](cases/extends/e01_extends_inherits_the_refined_base/case.json) · [`project/`](cases/extends/e01_extends_inherits_the_refined_base/project)
 
@@ -577,7 +559,7 @@ Files: [`case.json`](cases/lineage/l05_native_derived_table_reads_its_explore/ca
 
 ### `p01_single_semicolon_inside_sql_block`
 
-**A single semicolon inside a SQL block is kept verbatim.** *provisional*
+**A single semicolon inside a SQL block is kept verbatim.** *confirmed · observation*
 
 Rule: SQL blocks end only at ;;, so a single ; inside the SQL is part of the SQL.
 
@@ -585,11 +567,9 @@ Rule: SQL blocks end only at ;;, so a single ; inside the SQL is part of the SQL
 
 > Declares the SQL query for a derived table.<br>[param-view-derived-table](https://docs.cloud.google.com/looker/docs/reference/param-view-derived-table)
 
-Why: The case's SQL is valid SQL with a semicolon inside a string literal. The citation that stated the rule, a Looker Community article, can no longer be fetched, so the case is provisional until Looker is checked.
+Why: The case's SQL is valid SQL with a semicolon inside a string literal. Verified directly against Looker 26.24.0.
 
-Open question: Every SQL block in the documentation's examples ends with ;;, but no page states that ;; is what ends a SQL block or that a single ; inside one is kept. Does Looker keep a single ; inside a SQL block?
-
-Pinned to: lkml 1.3.7, the LookML parser DataHub, OpenMetadata and Dagster use, which ends a SQL block only at ;;
+Observed on Looker 26.24.0 (2026-11-24): Looker generated WITH orders AS (SELECT id FROM raw.orders WHERE note != ';') and SELECT REGEXP_REPLACE(orders.note, ';', '') with no validator errors. Evidence: [`results/looker/2026-11-24/dump/p01_single_semicolon_inside_sql_block`](results/looker/2026-11-24/dump/p01_single_semicolon_inside_sql_block)
 
 Files: [`case.json`](cases/syntax/p01_single_semicolon_inside_sql_block/case.json) · [`project/`](cases/syntax/p01_single_semicolon_inside_sql_block/project)
 

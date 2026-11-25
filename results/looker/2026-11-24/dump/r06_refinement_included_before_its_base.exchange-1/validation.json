@@ -1,0 +1,23 @@
+{
+  "computation_time": 0.04250979423522949,
+  "errors": [
+    {
+      "code": "",
+      "explore": null,
+      "field_name": null,
+      "file_path": "lookml_check/orders.view.lkml",
+      "help_url": "",
+      "kind": "error",
+      "line_number": 1,
+      "message": "Could not find a view named \"orders\" to extend, possible missing include in view file.",
+      "model_id": null,
+      "params": {
+        "level": "error"
+      },
+      "sanitized_message": "Could not find a view named \"orders\" to extend, possible missing include in view file.",
+      "severity": "error"
+    }
+  ],
+  "models_not_validated": [],
+  "project_digest": "43a01c7bd284fe9ff983ba614809afa3d7681b37"
+}

@@ -646,7 +646,7 @@ class LookerAdapter(Adapter):
         current = self.api.get(path)
         if current.get("name") != branch:
             branches = self.api.get(f"/projects/{looker_project}/git_branches")
-            if any(item.get("name") == branch and item.get("is_local") for item in branches):
+            if any(item.get("name") == branch for item in branches):
                 self.api.call("PUT", path, {"name": branch})
             else:
                 self.api.call("POST", path, {"name": branch})

@@ -1,0 +1,934 @@
+{
+  "access_filter_fields": [],
+  "access_filters": [],
+  "aliases": [],
+  "always_filter": [],
+  "always_join": [],
+  "can_certify_self_service_explore": false,
+  "can_develop": true,
+  "can_edit_self_service_explore": false,
+  "can_explain": false,
+  "can_pivot_in_db": true,
+  "can_save": true,
+  "can_see_lookml": true,
+  "can_subtotal": true,
+  "can_total": true,
+  "certification_metadata": null,
+  "conditionally_filter": [],
+  "connection_name": "bigquery",
+  "description": null,
+  "dialect_name": "bigquery_standard_sql",
+  "errors": null,
+  "fields": {
+    "dimensions": [
+      {
+        "align": "right",
+        "available_custom_timeframes": null,
+        "can_filter": true,
+        "can_time_filter": false,
+        "category": "dimension",
+        "convert_tz": true,
+        "datatype": "TIMESTAMP",
+        "default_filter_value": null,
+        "description": "",
+        "dimension_group": null,
+        "dynamic": false,
+        "enumerations": null,
+        "error": null,
+        "field_group_label": null,
+        "field_group_variant": "Order ID",
+        "fill_style": null,
+        "filters": null,
+        "fiscal_month_offset": 0,
+        "has_allowed_values": false,
+        "hidden": false,
+        "is_filter": false,
+        "is_fiscal": false,
+        "is_numeric": true,
+        "is_timeframe": false,
+        "label": "Orders Order ID",
+        "label_from_parameter": null,
+        "label_short": "Order ID",
+        "liquid_expression": null,
+        "lookml_expression": null,
+        "lookml_link": "/projects/lookml_check/files/orders.view.lkml?line=3",
+        "map_layer": null,
+        "measure": false,
+        "name": "orders.id",
+        "original_view": "orders",
+        "parameter": false,
+        "period_over_period_params": null,
+        "permanent": null,
+        "primary_key": false,
+        "project_name": "lookml_check",
+        "requires_refresh_on_sort": false,
+        "scope": "orders",
+        "sortable": true,
+        "source_file": "orders.view.lkml",
+        "source_file_path": "lookml_check/orders.view.lkml",
+        "sql": "${TABLE}.id ",
+        "sql_case": null,
+        "strict_value_format": false,
+        "suggest_dimension": "orders.id",
+        "suggest_explore": "orders",
+        "suggestable": false,
+        "suggestions": null,
+        "synonyms": [],
+        "tags": [],
+        "time_interval": null,
+        "times_used": 3,
+        "type": "number",
+        "user_attribute_filter_types": [
+          "number",
+          "advanced_filter_number"
+        ],
+        "value_format": null,
+        "value_format_name": null,
+        "view": "orders",
+        "view_label": "Orders",
+        "week_start_day": "monday"
+      }
+    ],
+    "filters": [],
+    "measures": [],
+    "parameters": []
+  },
+  "files": [],
+  "group_label": "M",
+  "has_timezone_support": true,
+  "hidden": false,
+  "id": "m::orders",
+  "index_fields": [],
+  "joins": [],
+  "label": "Orders",
+  "lookml_link": "/projects/lookml_check/files/m.model.lkml?line=4",
+  "model_name": "m",
+  "name": "orders",
+  "null_sort_treatment": "low",
+  "project_name": "lookml_check",
+  "scopes": [
+    "orders"
+  ],
+  "self_service_explore": false,
+  "self_service_explore_data": null,
+  "sets": [
+    {
+      "name": "orders",
+      "value": [
+        "orders.id"
+      ]
+    },
+    {
+      "name": "ALL_FIELDS",
+      "value": [
+        "orders.id"
+      ]
+    }
+  ],
+  "source_file": "m.model.lkml",
+  "sql_table_name": "raw.orders  AS orders",
+  "supported_measure_types": [
+    {
+      "dimension_type": "number",
+      "measure_types": [
+        "count_distinct",
+        "sum",
+        "average",
+        "min",
+        "max",
+        "median"
+      ]
+    },
+    {
+      "dimension_type": "distance",
+      "measure_types": [
+        "count_distinct",
+        "sum",
+        "average",
+        "min",
+        "max",
+        "median"
+      ]
+    },
+    {
+      "dimension_type": "string",
+      "measure_types": [
+        "count_distinct",
+        "list"
+      ]
+    },
+    {
+      "dimension_type": "unquoted",
+      "measure_types": [
+        "count_distinct",
+        "list"
+      ]
+    },
+    {
+      "dimension_type": "yesno",
+      "measure_types": [
+        "count_distinct",
+        "list"
+      ]
+    },
+    {
+      "dimension_type": "location",
+      "measure_types": [
+        "count_distinct",
+        "list"
+      ]
+    },
+    {
+      "dimension_type": "location_bin_level",
+      "measure_types": [
+        "count_distinct",
+        "list"
+      ]
+    },
+    {
+      "dimension_type": "zipcode",
+      "measure_types": [
+        "count_distinct",
+        "list"
+      ]
+    },
+    {
+      "dimension_type": "time",
+      "measure_types": [
+        "count_distinct"
+      ]
+    },
+    {
+      "dimension_type": "turtle_look",
+      "measure_types": [
+        "count_distinct"
+      ]
+    },
+    {
+      "dimension_type": "date",
+      "measure_types": [
+        "count_distinct"
+      ]
+    },
+    {
+      "dimension_type": "date_date",
+      "measure_types": [
+        "count_distinct"
+      ]
+    },
+    {
+      "dimension_type": "date_day_of_year",
+      "measure_types": [
+        "count_distinct",
+        "sum",
+        "average",
+        "min",
+        "max",
+        "median"
+      ]
+    },
+    {
+      "dimension_type": "date_day_of_month",
+      "measure_types": [
+        "count_distinct",
+        "sum",
+        "average",
+        "min",
+        "max",
+        "median"
+      ]
+    },
+    {
+      "dimension_type": "date_day_of_week",
+      "measure_types": [
+        "count_distinct",
+        "list"
+      ]
+    },
+    {
+      "dimension_type": "date_day_of_week_index",
+      "measure_types": [
+        "count_distinct",
+        "sum",
+        "average",
+        "min",
+        "max",
+        "median"
+      ]
+    },
+    {
+      "dimension_type": "date_hour",
+      "measure_types": [
+        "count_distinct"
+      ]
+    },
+    {
+      "dimension_type": "date_hour_of_day",
+      "measure_types": [
+        "count_distinct",
+        "sum",
+        "average",
+        "min",
+        "max",
+        "median"
+      ]
+    },
+    {
+      "dimension_type": "date_minute",
+      "measure_types": [
+        "count_distinct"
+      ]
+    },
+    {
+      "dimension_type": "date_month",
+      "measure_types": [
+        "count_distinct"
+      ]
+    },
+    {
+      "dimension_type": "date_month_num",
+      "measure_types": [
+        "count_distinct",
+        "sum",
+        "average",
+        "min",
+        "max",
+        "median"
+      ]
+    },
+    {
+      "dimension_type": "date_month_number",
+      "measure_types": [
+        "count_distinct",
+        "sum",
+        "average",
+        "min",
+        "max",
+        "median"
+      ]
+    },
+    {
+      "dimension_type": "date_fiscal_month_num",
+      "measure_types": [
+        "count_distinct",
+        "sum",
+        "average",
+        "min",
+        "max",
+        "median"
+      ]
+    },
+    {
+      "dimension_type": "date_fiscal_month_number",
+      "measure_types": [
+        "count_distinct",
+        "sum",
+        "average",
+        "min",
+        "max",
+        "median"
+      ]
+    },
+    {
+      "dimension_type": "date_month_name",
+      "measure_types": [
+        "count_distinct",
+        "list"
+      ]
+    },
+    {
+      "dimension_type": "date_mweek",
+      "measure_types": [
+        "count_distinct"
+      ]
+    },
+    {
+      "dimension_type": "date_quarter",
+      "measure_types": [
+        "count_distinct"
+      ]
+    },
+    {
+      "dimension_type": "date_fiscal_quarter",
+      "measure_types": [
+        "count_distinct"
+      ]
+    },
+    {
+      "dimension_type": "date_quarter_of_year",
+      "measure_types": [
+        "count_distinct",
+        "list"
+      ]
+    },
+    {
+      "dimension_type": "date_fiscal_quarter_of_year",
+      "measure_types": [
+        "count_distinct",
+        "list"
+      ]
+    },
+    {
+      "dimension_type": "date_raw",
+      "measure_types": [
+        "count_distinct"
+      ]
+    },
+    {
+      "dimension_type": "datetime",
+      "measure_types": [
+        "count_distinct"
+      ]
+    },
+    {
+      "dimension_type": "date_time",
+      "measure_types": [
+        "count_distinct"
+      ]
+    },
+    {
+      "dimension_type": "date_second",
+      "measure_types": [
+        "count_distinct"
+      ]
+    },
+    {
+      "dimension_type": "date_millisecond",
+      "measure_types": [
+        "count_distinct"
+      ]
+    },
+    {
+      "dimension_type": "date_microsecond",
+      "measure_types": [
+        "count_distinct"
+      ]
+    },
+    {
+      "dimension_type": "date_time_of_day",
+      "measure_types": [
+        "count_distinct",
+        "list"
+      ]
+    },
+    {
+      "dimension_type": "date_week",
+      "measure_types": [
+        "count_distinct"
+      ]
+    },
+    {
+      "dimension_type": "date_week_of_year",
+      "measure_types": [
+        "count_distinct",
+        "sum",
+        "average",
+        "min",
+        "max",
+        "median"
+      ]
+    },
+    {
+      "dimension_type": "date_hour2",
+      "measure_types": [
+        "count_distinct"
+      ]
+    },
+    {
+      "dimension_type": "date_hour3",
+      "measure_types": [
+        "count_distinct"
+      ]
+    },
+    {
+      "dimension_type": "date_hour4",
+      "measure_types": [
+        "count_distinct"
+      ]
+    },
+    {
+      "dimension_type": "date_hour6",
+      "measure_types": [
+        "count_distinct"
+      ]
+    },
+    {
+      "dimension_type": "date_hour8",
+      "measure_types": [
+        "count_distinct"
+      ]
+    },
+    {
+      "dimension_type": "date_hour12",
+      "measure_types": [
+        "count_distinct"
+      ]
+    },
+    {
+      "dimension_type": "date_minute2",
+      "measure_types": [
+        "count_distinct"
+      ]
+    },
+    {
+      "dimension_type": "date_minute3",
+      "measure_types": [
+        "count_distinct"
+      ]
+    },
+    {
+      "dimension_type": "date_minute4",
+      "measure_types": [
+        "count_distinct"
+      ]
+    },
+    {
+      "dimension_type": "date_minute5",
+      "measure_types": [
+        "count_distinct"
+      ]
+    },
+    {
+      "dimension_type": "date_minute6",
+      "measure_types": [
+        "count_distinct"
+      ]
+    },
+    {
+      "dimension_type": "date_minute10",
+      "measure_types": [
+        "count_distinct"
+      ]
+    },
+    {
+      "dimension_type": "date_minute12",
+      "measure_types": [
+        "count_distinct"
+      ]
+    },
+    {
+      "dimension_type": "date_minute15",
+      "measure_types": [
+        "count_distinct"
+      ]
+    },
+    {
+      "dimension_type": "date_minute20",
+      "measure_types": [
+        "count_distinct"
+      ]
+    },
+    {
+      "dimension_type": "date_minute30",
+      "measure_types": [
+        "count_distinct"
+      ]
+    },
+    {
+      "dimension_type": "date_millisecond2",
+      "measure_types": [
+        "count_distinct"
+      ]
+    },
+    {
+      "dimension_type": "date_millisecond4",
+      "measure_types": [
+        "count_distinct"
+      ]
+    },
+    {
+      "dimension_type": "date_millisecond5",
+      "measure_types": [
+        "count_distinct"
+      ]
+    },
+    {
+      "dimension_type": "date_millisecond8",
+      "measure_types": [
+        "count_distinct"
+      ]
+    },
+    {
+      "dimension_type": "date_millisecond10",
+      "measure_types": [
+        "count_distinct"
+      ]
+    },
+    {
+      "dimension_type": "date_millisecond20",
+      "measure_types": [
+        "count_distinct"
+      ]
+    },
+    {
+      "dimension_type": "date_millisecond25",
+      "measure_types": [
+        "count_distinct"
+      ]
+    },
+    {
+      "dimension_type": "date_millisecond40",
+      "measure_types": [
+        "count_distinct"
+      ]
+    },
+    {
+      "dimension_type": "date_millisecond50",
+      "measure_types": [
+        "count_distinct"
+      ]
+    },
+    {
+      "dimension_type": "date_millisecond100",
+      "measure_types": [
+        "count_distinct"
+      ]
+    },
+    {
+      "dimension_type": "date_millisecond125",
+      "measure_types": [
+        "count_distinct"
+      ]
+    },
+    {
+      "dimension_type": "date_millisecond200",
+      "measure_types": [
+        "count_distinct"
+      ]
+    },
+    {
+      "dimension_type": "date_millisecond250",
+      "measure_types": [
+        "count_distinct"
+      ]
+    },
+    {
+      "dimension_type": "date_millisecond500",
+      "measure_types": [
+        "count_distinct"
+      ]
+    },
+    {
+      "dimension_type": "date_year",
+      "measure_types": [
+        "count_distinct"
+      ]
+    },
+    {
+      "dimension_type": "date_fiscal_year",
+      "measure_types": [
+        "count_distinct"
+      ]
+    },
+    {
+      "dimension_type": "duration",
+      "measure_types": [
+        "count_distinct",
+        "sum",
+        "average",
+        "min",
+        "max",
+        "median"
+      ]
+    },
+    {
+      "dimension_type": "duration_year",
+      "measure_types": [
+        "count_distinct",
+        "sum",
+        "average",
+        "min",
+        "max",
+        "median"
+      ]
+    },
+    {
+      "dimension_type": "duration_quarter",
+      "measure_types": [
+        "count_distinct",
+        "sum",
+        "average",
+        "min",
+        "max",
+        "median"
+      ]
+    },
+    {
+      "dimension_type": "duration_month",
+      "measure_types": [
+        "count_distinct",
+        "sum",
+        "average",
+        "min",
+        "max",
+        "median"
+      ]
+    },
+    {
+      "dimension_type": "duration_week",
+      "measure_types": [
+        "count_distinct",
+        "sum",
+        "average",
+        "min",
+        "max",
+        "median"
+      ]
+    },
+    {
+      "dimension_type": "duration_day",
+      "measure_types": [
+        "count_distinct",
+        "sum",
+        "average",
+        "min",
+        "max",
+        "median"
+      ]
+    },
+    {
+      "dimension_type": "duration_hour",
+      "measure_types": [
+        "count_distinct",
+        "sum",
+        "average",
+        "min",
+        "max",
+        "median"
+      ]
+    },
+    {
+      "dimension_type": "duration_minute",
+      "measure_types": [
+        "count_distinct",
+        "sum",
+        "average",
+        "min",
+        "max",
+        "median"
+      ]
+    },
+    {
+      "dimension_type": "duration_second",
+      "measure_types": [
+        "count_distinct",
+        "sum",
+        "average",
+        "min",
+        "max",
+        "median"
+      ]
+    },
+    {
+      "dimension_type": "tier",
+      "measure_types": [
+        "count_distinct",
+        "list"
+      ]
+    },
+    {
+      "dimension_type": "period_over_period",
+      "measure_types": [
+        "count_distinct",
+        "sum",
+        "average",
+        "min",
+        "max",
+        "median"
+      ]
+    },
+    {
+      "dimension_type": "custom_calendar",
+      "measure_types": [
+        "count_distinct"
+      ]
+    },
+    {
+      "dimension_type": "custom_calendar_custom_year",
+      "measure_types": [
+        "count_distinct"
+      ]
+    },
+    {
+      "dimension_type": "custom_calendar_custom_quarter",
+      "measure_types": [
+        "count_distinct"
+      ]
+    },
+    {
+      "dimension_type": "custom_calendar_custom_date",
+      "measure_types": [
+        "count_distinct"
+      ]
+    },
+    {
+      "dimension_type": "custom_calendar_custom_week",
+      "measure_types": [
+        "count_distinct"
+      ]
+    },
+    {
+      "dimension_type": "custom_calendar_custom_period",
+      "measure_types": [
+        "count_distinct"
+      ]
+    },
+    {
+      "dimension_type": "custom_calendar_custom_season",
+      "measure_types": [
+        "count_distinct"
+      ]
+    },
+    {
+      "dimension_type": "custom_calendar_custom_year_num",
+      "measure_types": [
+        "count_distinct",
+        "sum",
+        "average",
+        "min",
+        "max",
+        "median"
+      ]
+    },
+    {
+      "dimension_type": "custom_calendar_custom_quarter_num",
+      "measure_types": [
+        "count_distinct",
+        "sum",
+        "average",
+        "min",
+        "max",
+        "median"
+      ]
+    },
+    {
+      "dimension_type": "custom_calendar_custom_day_num",
+      "measure_types": [
+        "count_distinct",
+        "sum",
+        "average",
+        "min",
+        "max",
+        "median"
+      ]
+    },
+    {
+      "dimension_type": "custom_calendar_custom_week_of_year",
+      "measure_types": [
+        "count_distinct",
+        "sum",
+        "average",
+        "min",
+        "max",
+        "median"
+      ]
+    },
+    {
+      "dimension_type": "custom_calendar_custom_previous_day_num",
+      "measure_types": [
+        "count_distinct",
+        "sum",
+        "average",
+        "min",
+        "max",
+        "median"
+      ]
+    },
+    {
+      "dimension_type": "custom_calendar_custom_previous_week_of_year",
+      "measure_types": [
+        "count_distinct",
+        "sum",
+        "average",
+        "min",
+        "max",
+        "median"
+      ]
+    },
+    {
+      "dimension_type": "custom_calendar_custom_period_num",
+      "measure_types": [
+        "count_distinct",
+        "sum",
+        "average",
+        "min",
+        "max",
+        "median"
+      ]
+    },
+    {
+      "dimension_type": "custom_calendar_custom_season_num",
+      "measure_types": [
+        "count_distinct",
+        "sum",
+        "average",
+        "min",
+        "max",
+        "median"
+      ]
+    },
+    {
+      "dimension_type": "rel_expr_boolean",
+      "measure_types": [
+        "count_distinct"
+      ]
+    },
+    {
+      "dimension_type": "rel_expr_date",
+      "measure_types": [
+        "count_distinct"
+      ]
+    },
+    {
+      "dimension_type": "rel_expr_double",
+      "measure_types": [
+        "count_distinct",
+        "sum",
+        "average",
+        "min",
+        "max",
+        "median"
+      ]
+    },
+    {
+      "dimension_type": "rel_expr_integer",
+      "measure_types": [
+        "count_distinct",
+        "sum",
+        "average",
+        "min",
+        "max",
+        "median"
+      ]
+    },
+    {
+      "dimension_type": "rel_expr_time",
+      "measure_types": [
+        "count_distinct"
+      ]
+    },
+    {
+      "dimension_type": "rel_expr_timestamp",
+      "measure_types": [
+        "count_distinct"
+      ]
+    },
+    {
+      "dimension_type": "rel_expr_timestamp_with_local_time_zone",
+      "measure_types": [
+        "count_distinct"
+      ]
+    },
+    {
+      "dimension_type": "rel_expr_varchar",
+      "measure_types": [
+        "count_distinct"
+      ]
+    }
+  ],
+  "supports_cost_estimate": true,
+  "tags": [],
+  "title": "Orders",
+  "turtle_looks": [],
+  "view_name": "orders"
+}

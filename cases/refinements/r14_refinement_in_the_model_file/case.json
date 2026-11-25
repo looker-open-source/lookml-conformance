@@ -3,7 +3,9 @@
   "title": "A refinement in the model file applies",
   "rule": "A refinement declared in a model file applies to the view in that model, like one in an included file.",
   "status": "confirmed",
-  "basis": ["documentation"],
+  "basis": [
+    "documentation"
+  ],
   "citations": [
     {
       "url": "https://docs.cloud.google.com/looker/docs/lookml-refinements",
@@ -16,7 +18,7 @@
   ],
   "expect": {
     "models": {
-      "ecommerce": {
+      "m": {
         "views": {
           "orders": {
             "sql_table_name": "analytics.orders_clean",

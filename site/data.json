@@ -2,8 +2,8 @@
  "date": "2026-10-20",
  "suite": {
   "cases": 40,
-  "confirmed": 29,
-  "provisional": 11,
+  "confirmed": 40,
+  "provisional": 0,
   "citations": 79,
   "pages": 16
  },
@@ -56,12 +56,12 @@
      "applicable": 35
     },
     "confirmed": {
-     "passed": 19,
-     "applicable": 24
+     "passed": 27,
+     "applicable": 35
     },
     "provisional": {
-     "passed": 8,
-     "applicable": 11
+     "passed": 0,
+     "applicable": 0
     }
    }
   },
@@ -79,12 +79,12 @@
      "applicable": 35
     },
     "confirmed": {
-     "passed": 6,
-     "applicable": 25
+     "passed": 7,
+     "applicable": 35
     },
     "provisional": {
-     "passed": 1,
-     "applicable": 10
+     "passed": 0,
+     "applicable": 0
     }
    }
   },
@@ -102,12 +102,12 @@
      "applicable": 35
     },
     "confirmed": {
-     "passed": 12,
-     "applicable": 25
+     "passed": 15,
+     "applicable": 35
     },
     "provisional": {
-     "passed": 3,
-     "applicable": 10
+     "passed": 0,
+     "applicable": 0
     }
    }
   },
@@ -125,12 +125,12 @@
      "applicable": 40
     },
     "confirmed": {
-     "passed": 14,
-     "applicable": 29
+     "passed": 21,
+     "applicable": 40
     },
     "provisional": {
-     "passed": 7,
-     "applicable": 11
+     "passed": 0,
+     "applicable": 0
     }
    }
   }
@@ -165,7 +165,7 @@
    "order_variants": [],
    "expect": {
     "models": {
-     "ecommerce": {
+     "m": {
       "views": {
        "orders": {
         "sql_table_name": "analytics.orders_clean",
@@ -184,7 +184,7 @@
    },
    "files": [
     {
-     "path": "ecommerce.model.lkml",
+     "path": "m.model.lkml",
      "content": "connection: \"wh\"\ninclude: \"/views/*.view.lkml\"\nexplore: orders {}\n"
     },
     {
@@ -204,15 +204,15 @@
     "openmetadata": {
      "outcome": "fail",
      "reasons": [
-      "ecommerce.orders.sql_table_name: expected 'analytics.orders_clean', got 'raw.orders'",
-      "ecommerce.orders.fields: expected ['id', 'status'], got ['id']",
+      "m.orders.sql_table_name: expected 'analytics.orders_clean', got 'raw.orders'",
+      "m.orders.fields: expected ['id', 'status'], got ['id']",
       "views that must not exist were exposed: ['+orders']"
      ]
     },
     "datahub": {
      "outcome": "fail",
      "reasons": [
-      "ecommerce.orders.sql_table_name: expected 'analytics.orders_clean', got 'raw.orders'"
+      "m.orders.sql_table_name: expected 'analytics.orders_clean', got 'raw.orders'"
      ]
     },
     "dagster": {
@@ -245,7 +245,7 @@
    "order_variants": [],
    "expect": {
     "models": {
-     "ecommerce": {
+     "m": {
       "views": {
        "orders": {
         "sql_table_name": "analytics.orders_clean"
@@ -260,7 +260,7 @@
    },
    "files": [
     {
-     "path": "ecommerce.model.lkml",
+     "path": "m.model.lkml",
      "content": "connection: \"wh\"\ninclude: \"/views/orders.view.lkml\"\ninclude: \"/refinements/orders.layer.lkml\"\nexplore: orders {}\n"
     },
     {
@@ -280,19 +280,19 @@
     "openmetadata": {
      "outcome": "fail",
      "reasons": [
-      "ecommerce.orders.sql_table_name: expected 'analytics.orders_clean', got 'raw.orders'"
+      "m.orders.sql_table_name: expected 'analytics.orders_clean', got 'raw.orders'"
      ]
     },
     "datahub": {
      "outcome": "fail",
      "reasons": [
-      "ecommerce.orders.sql_table_name: expected 'analytics.orders_clean', got 'raw.orders'"
+      "m.orders.sql_table_name: expected 'analytics.orders_clean', got 'raw.orders'"
      ]
     },
     "dagster": {
      "outcome": "fail",
      "reasons": [
-      "ecommerce.orders.sql_table_name: expected 'analytics.orders_clean', got 'raw.orders'"
+      "m.orders.sql_table_name: expected 'analytics.orders_clean', got 'raw.orders'"
      ]
     }
    }
@@ -569,8 +569,10 @@
    "category": "refinements",
    "title": "A refinement whose file is included before the base view still applies",
    "rule": "A refinement applies even when the model includes the refining file before the file that defines the view.",
-   "status": "provisional",
-   "basis": [],
+   "status": "confirmed",
+   "basis": [
+    "observation"
+   ],
    "citations": [
     {
      "url": "https://docs.cloud.google.com/looker/docs/lookml-refinements#using_refinements_in_your_lookml_project",
@@ -584,11 +586,15 @@
     }
    ],
    "rationale": null,
-   "provisional": {
-    "question": "The refining file does not include the base view, which the documentation requires and the IDE warns about. Only the model includes both, refinement first. Does Looker still apply the refinement?",
-    "pinned_to": "node-lookml-parser 9.1.0"
-   },
-   "observations": [],
+   "provisional": null,
+   "observations": [
+    {
+     "looker_version": "26.24.0",
+     "date": "2026-11-24",
+     "finding": "Looker resolved orders to refined in both file-order layouts. The validator reported an error on r.view.lkml: Could not find a view named \"orders\" to extend, possible missing include in view file.",
+     "evidence": "results/looker/2026-11-24/dump/r06_refinement_included_before_its_base"
+    }
+   ],
    "invalid_in_looker": false,
    "unordered": [],
    "order_variants": [
@@ -652,8 +658,10 @@
    "category": "refinements",
    "title": "Refining a field changes only the parameters the refinement sets",
    "rule": "Refining an existing field overrides the parameters the refinement sets and keeps the others.",
-   "status": "provisional",
-   "basis": [],
+   "status": "confirmed",
+   "basis": [
+    "observation"
+   ],
    "citations": [
     {
      "url": "https://docs.cloud.google.com/looker/docs/lookml-refinements#refinements_override_parameters",
@@ -667,11 +675,15 @@
     }
    ],
    "rationale": "A refinement overrides the settings it contains. The case reads that as overriding only the parameters the refinement sets, so the field keeps the others; the documentation's example does not show it.",
-   "provisional": {
-    "question": "The documentation's example refines hidden on a dimension that sets nothing else, so it does not show what happens to the parameters a field refinement leaves unset. When a refinement sets only label on a dimension, does the dimension keep its type and sql?",
-    "pinned_to": "node-lookml-parser 9.1.0"
-   },
-   "observations": [],
+   "provisional": null,
+   "observations": [
+    {
+     "looker_version": "26.24.0",
+     "date": "2026-11-24",
+     "finding": "Looker kept type number and sql ${TABLE}.id on orders.id while applying label Order ID, generating SELECT orders.id FROM raw.orders with no validator errors.",
+     "evidence": "results/looker/2026-11-24/dump/r07_field_refinement_keeps_unset_parameters"
+    }
+   ],
    "invalid_in_looker": false,
    "unordered": [],
    "order_variants": [],
@@ -916,8 +928,10 @@
    "category": "refinements",
    "title": "After a refinement with final: yes, a later refinement must not change the view",
    "rule": "final: yes on a refinement stops any later refinement of the same view from applying.",
-   "status": "provisional",
-   "basis": [],
+   "status": "confirmed",
+   "basis": [
+    "observation"
+   ],
    "citations": [
     {
      "url": "https://docs.cloud.google.com/looker/docs/lookml-refinements#final",
@@ -926,11 +940,15 @@
     }
    ],
    "rationale": "Looker rejects the project with a LookML error. A tool may report an error for the view, which the judge accepts because the case is invalid in Looker, but must not resolve the view with the later refinement applied.",
-   "provisional": {
-    "question": "Looker reports a LookML error for a refinement applied after one with final: yes. Does Looker still resolve the view, and if so to which table? Until that is checked, the case accepts an error for the view or the final refinement's table, and fails a tool that applies the later refinement.",
-    "pinned_to": "this suite's reading of the final: yes documentation; no tool or public fixture produces it yet"
-   },
-   "observations": [],
+   "provisional": null,
+   "observations": [
+    {
+     "looker_version": "26.24.0",
+     "date": "2026-11-24",
+     "finding": "Looker rejected explore orders (HTTP 404) in both file-order layouts and reported two errors: Refinement not applied to view 'orders' because it was marked final, and Finalized view 'orders' did not allow further refinement. Variant s4-r10b (final refinement included last) validated cleanly and resolved to a.final.",
+     "evidence": "results/looker/2026-11-24/dump/r10_final_refinement_blocks_later_ones"
+    }
+   ],
    "invalid_in_looker": true,
    "unordered": [],
    "order_variants": [
@@ -1003,8 +1021,10 @@
    "category": "refinements",
    "title": "Refining a derived_table adds parameters without dropping its SQL",
    "rule": "A refinement of derived_table merges the sub-parameters it sets into the base derived_table.",
-   "status": "provisional",
-   "basis": [],
+   "status": "confirmed",
+   "basis": [
+    "observation"
+   ],
    "citations": [
     {
      "url": "https://docs.cloud.google.com/looker/docs/lookml-refinements",
@@ -1023,11 +1043,15 @@
     }
    ],
    "rationale": "The documentation recommends refinements for adding to persistent derived tables, and its additive list names derived table sub-parameters, which suggests that derived_table is merged parameter by parameter rather than replaced as a whole. The expectation follows that reading.",
-   "provisional": {
-    "question": "The documentation lists bind_filters, dev_filters, filters and sorts as additive derived table parameters, and says refinements of a PDT's view do not create a new copy of the table. It does not say whether refining derived_table with only datagroup_trigger keeps the base view's sql. Does it?",
-    "pinned_to": "node-lookml-parser 9.1.0 and dagster-looker 0.29.25, which merge derived_table parameter by parameter"
-   },
-   "observations": [],
+   "provisional": null,
+   "observations": [
+    {
+     "looker_version": "26.24.0",
+     "date": "2026-11-24",
+     "finding": "Looker attached datagroup_trigger: daily to orders's derived_table (reporting Invalid datagroup_trigger daily at orders.view.lkml:2 because the minimal model does not declare datagroup: daily). With datagroup: daily declared (variant s4-r11-dg), Looker kept the base SQL SELECT id FROM raw.orders while applying the datagroup_trigger.",
+     "evidence": "results/looker/2026-11-24/dump/r11_derived_table_refined_parameter_by_parameter"
+    }
+   ],
    "invalid_in_looker": false,
    "unordered": [],
    "order_variants": [],
@@ -1090,8 +1114,10 @@
    "category": "refinements",
    "title": "A refinement of a view that does not exist creates no view",
    "rule": "A refinement whose base view is never defined does not create a view.",
-   "status": "provisional",
-   "basis": [],
+   "status": "confirmed",
+   "basis": [
+    "observation"
+   ],
    "citations": [
     {
      "url": "https://docs.cloud.google.com/looker/docs/lookml-refinements#using_refinements_in_your_lookml_project",
@@ -1100,12 +1126,16 @@
     }
    ],
    "rationale": null,
-   "provisional": {
-    "question": "Does Looker report an error or ignore the refinement? The suite only requires that no view named ghost or +ghost appears.",
-    "pinned_to": "node-lookml-parser 9.1.0"
-   },
-   "observations": [],
-   "invalid_in_looker": false,
+   "provisional": null,
+   "observations": [
+    {
+     "looker_version": "26.24.0",
+     "date": "2026-11-24",
+     "finding": "Looker did not create a ghost view and reported two validator errors (Undefined view 'ghost' referenced in refinement; Could not find a view named \"ghost\" to extend), rejecting explore orders (HTTP 404). Variant s4-r12b (adding explore: ghost {}) also rejected explore ghost with Unknown view \"ghost\".",
+     "evidence": "results/looker/2026-11-24/dump/r12_refinement_without_a_base_view"
+    }
+   ],
+   "invalid_in_looker": true,
    "unordered": [],
    "order_variants": [],
    "expect": {
@@ -1287,7 +1317,7 @@
    "order_variants": [],
    "expect": {
     "models": {
-     "ecommerce": {
+     "m": {
       "views": {
        "orders": {
         "sql_table_name": "analytics.orders_clean",
@@ -1306,7 +1336,7 @@
    },
    "files": [
     {
-     "path": "ecommerce.model.lkml",
+     "path": "m.model.lkml",
      "content": "connection: \"wh\"\ninclude: \"/views/orders.view.lkml\"\nview: +orders {\n  sql_table_name: analytics.orders_clean ;;\n  dimension: status { sql: ${TABLE}.status ;; }\n}\nexplore: orders {}\n"
     },
     {
@@ -1322,22 +1352,22 @@
     "openmetadata": {
      "outcome": "fail",
      "reasons": [
-      "ecommerce.orders.sql_table_name: expected 'analytics.orders_clean', got 'raw.orders'",
-      "ecommerce.orders.fields: expected ['id', 'status'], got ['id']"
+      "m.orders.sql_table_name: expected 'analytics.orders_clean', got 'raw.orders'",
+      "m.orders.fields: expected ['id', 'status'], got ['id']"
      ]
     },
     "datahub": {
      "outcome": "fail",
      "reasons": [
-      "ecommerce.orders.sql_table_name: expected 'analytics.orders_clean', got 'raw.orders'",
-      "ecommerce.orders.fields: expected ['id', 'status'], got ['id']"
+      "m.orders.sql_table_name: expected 'analytics.orders_clean', got 'raw.orders'",
+      "m.orders.fields: expected ['id', 'status'], got ['id']"
      ]
     },
     "dagster": {
      "outcome": "fail",
      "reasons": [
-      "ecommerce.orders.sql_table_name: expected 'analytics.orders_clean', got 'raw.orders'",
-      "ecommerce.orders.fields: expected ['id', 'status'], got ['id']"
+      "m.orders.sql_table_name: expected 'analytics.orders_clean', got 'raw.orders'",
+      "m.orders.fields: expected ['id', 'status'], got ['id']"
      ]
     }
    }
@@ -1346,9 +1376,11 @@
    "id": "i01_wildcard_include_applies_in_path_order",
    "category": "includes",
    "title": "Files matched by a wildcard include are applied in path order",
-   "rule": "Refinement files matched by one wildcard include apply in lexical path order.",
-   "status": "provisional",
-   "basis": [],
+   "rule": "Refinement files matched by one wildcard include apply in byte-lexical (case-sensitive ASCII) path order.",
+   "status": "confirmed",
+   "basis": [
+    "observation"
+   ],
    "citations": [
     {
      "url": "https://docs.cloud.google.com/looker/docs/lookml-refinements#order",
@@ -1362,11 +1394,15 @@
     }
    ],
    "rationale": null,
-   "provisional": {
-    "question": "The documentation discourages wildcards with refinements and says their order cannot be controlled. Which order does Looker use?",
-    "pinned_to": "node-lookml-parser 9.1.0 (lexical path order)"
-   },
-   "observations": [],
+   "provisional": null,
+   "observations": [
+    {
+     "looker_version": "26.24.0",
+     "date": "2026-11-24",
+     "finding": "Looker resolved orders to from_b with no validator errors. Variant s4-i01b (renaming b_r.view.lkml to B_r.view.lkml) resolved to from_a, showing byte-lexical (ASCII) order where B_r sorts before a_r.",
+     "evidence": "results/looker/2026-11-24/dump/i01_wildcard_include_applies_in_path_order"
+    }
+   ],
    "invalid_in_looker": false,
    "unordered": [],
    "order_variants": [],
@@ -1429,8 +1465,10 @@
    "category": "includes",
    "title": "A nested include is expanded where its include statement appears",
    "rule": "A file included by an included file is applied at the position of its include statement, before the including file's own declarations.",
-   "status": "provisional",
-   "basis": [],
+   "status": "confirmed",
+   "basis": [
+    "observation"
+   ],
    "citations": [
     {
      "url": "https://docs.cloud.google.com/looker/docs/importing-projects#including_files_that_include_other_files",
@@ -1444,11 +1482,15 @@
     }
    ],
    "rationale": null,
-   "provisional": {
-    "question": "Where do the declarations of a nested include land in the include order? node-lookml-parser places them after the including file's own declarations (m1 resolves b).",
-    "pinned_to": "DataHub test fixture metadata-ingestion/tests/integration/looker/lookml/lkml_refinement_samples/sample1"
-   },
-   "observations": [],
+   "provisional": null,
+   "observations": [
+    {
+     "looker_version": "26.24.0",
+     "date": "2026-11-24",
+     "finding": "Looker resolved m1.orders to a and m2.orders to c across all three file-order layouts with no validator errors, confirming that nested includes expand in place before the including file's own declarations.",
+     "evidence": "results/looker/2026-11-24/dump/i02_nested_include_expands_in_place"
+    }
+   ],
    "invalid_in_looker": false,
    "unordered": [],
    "order_variants": [
@@ -1545,8 +1587,10 @@
    "category": "includes",
    "title": "Including the same file twice does not move it to the later position",
    "rule": "A file is applied once, at the position of its first include.",
-   "status": "provisional",
-   "basis": [],
+   "status": "confirmed",
+   "basis": [
+    "observation"
+   ],
    "citations": [
     {
      "url": "https://docs.cloud.google.com/looker/docs/lookml-refinements#order",
@@ -1555,11 +1599,15 @@
     }
    ],
    "rationale": null,
-   "provisional": {
-    "question": "Does a second include of the same file move its refinements to the later position?",
-    "pinned_to": "node-lookml-parser 9.1.0"
-   },
-   "observations": [],
+   "provisional": null,
+   "observations": [
+    {
+     "looker_version": "26.24.0",
+     "date": "2026-11-24",
+     "finding": "Looker resolved orders to a in both file-order layouts with no validator errors, confirming that a second include of the same file does not move it to the later position.",
+     "evidence": "results/looker/2026-11-24/dump/i03_file_included_twice_keeps_first_position"
+    }
+   ],
    "invalid_in_looker": false,
    "unordered": [],
    "order_variants": [
@@ -1947,8 +1995,10 @@
    "category": "includes",
    "title": "Mutually including files are processed once each",
    "rule": "Files that include each other are each processed once and resolution terminates.",
-   "status": "provisional",
-   "basis": [],
+   "status": "confirmed",
+   "basis": [
+    "observation"
+   ],
    "citations": [
     {
      "url": "https://docs.cloud.google.com/looker/docs/lookml-refinements#order",
@@ -1957,11 +2007,15 @@
     }
    ],
    "rationale": null,
-   "provisional": {
-    "question": "Looker's resulting order for mutually including files is not documented, and the tool must terminate either way. The expectation b also depends on r06's open question: the model includes a.view.lkml, which includes b.view.lkml before it defines orders, so the refinement in b can be read before the view it refines. If Looker does not apply a refinement read before its base view, orders resolves to raw.orders.",
-    "pinned_to": "node-lookml-parser 9.1.0"
-   },
-   "observations": [],
+   "provisional": null,
+   "observations": [
+    {
+     "looker_version": "26.24.0",
+     "date": "2026-11-24",
+     "finding": "Looker terminated the include cycle without errors or warnings and resolved orders to b in both file-order layouts.",
+     "evidence": "results/looker/2026-11-24/dump/i08_include_cycle_terminates"
+    }
+   ],
    "invalid_in_looker": false,
    "unordered": [],
    "order_variants": [
@@ -2101,8 +2155,10 @@
    "category": "extends",
    "title": "A view that extends a refined view inherits the refinement",
    "rule": "A view that extends another view inherits that view's refinements in the same model.",
-   "status": "provisional",
-   "basis": [],
+   "status": "confirmed",
+   "basis": [
+    "observation"
+   ],
    "citations": [
     {
      "url": "https://docs.cloud.google.com/looker/docs/lookml-refinements",
@@ -2116,11 +2172,15 @@
     }
    ],
    "rationale": null,
-   "provisional": {
-    "question": "The documentation does not say whether extends copies a view before or after its refinements are applied.",
-    "pinned_to": "node-lookml-parser 9.1.0"
-   },
-   "observations": [],
+   "provisional": null,
+   "observations": [
+    {
+     "looker_version": "26.24.0",
+     "date": "2026-11-24",
+     "finding": "Looker resolved both orders and orders_ext to analytics.orders_clean with fields extra and id and no validator errors. Variant s4-e01b (refinement included after ext.view.lkml) also resolved orders_ext to analytics.orders_clean.",
+     "evidence": "results/looker/2026-11-24/dump/e01_extends_inherits_the_refined_base"
+    }
+   ],
    "invalid_in_looker": false,
    "unordered": [],
    "order_variants": [
@@ -3361,8 +3421,10 @@
    "category": "syntax",
    "title": "A single semicolon inside a SQL block is kept verbatim",
    "rule": "SQL blocks end only at ;;, so a single ; inside the SQL is part of the SQL.",
-   "status": "provisional",
-   "basis": [],
+   "status": "confirmed",
+   "basis": [
+    "observation"
+   ],
    "citations": [
     {
      "url": "https://docs.cloud.google.com/looker/docs/reference/param-field-sql#sql_for_dimensions",
@@ -3375,12 +3437,16 @@
      "label": "param-view-derived-table"
     }
    ],
-   "rationale": "The case's SQL is valid SQL with a semicolon inside a string literal. The citation that stated the rule, a Looker Community article, can no longer be fetched, so the case is provisional until Looker is checked.",
-   "provisional": {
-    "question": "Every SQL block in the documentation's examples ends with ;;, but no page states that ;; is what ends a SQL block or that a single ; inside one is kept. Does Looker keep a single ; inside a SQL block?",
-    "pinned_to": "lkml 1.3.7, the LookML parser DataHub, OpenMetadata and Dagster use, which ends a SQL block only at ;;"
-   },
-   "observations": [],
+   "rationale": "The case's SQL is valid SQL with a semicolon inside a string literal. Verified directly against Looker 26.24.0.",
+   "provisional": null,
+   "observations": [
+    {
+     "looker_version": "26.24.0",
+     "date": "2026-11-24",
+     "finding": "Looker generated WITH orders AS (SELECT id FROM raw.orders WHERE note != ';') and SELECT REGEXP_REPLACE(orders.note, ';', '') with no validator errors.",
+     "evidence": "results/looker/2026-11-24/dump/p01_single_semicolon_inside_sql_block"
+    }
+   ],
    "invalid_in_looker": false,
    "unordered": [],
    "order_variants": [],

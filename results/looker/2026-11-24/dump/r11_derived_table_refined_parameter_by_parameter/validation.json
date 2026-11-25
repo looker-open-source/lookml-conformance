@@ -1,0 +1,29 @@
+{
+  "computation_time": 0.21070027351379395,
+  "errors": [
+    {
+      "code": "",
+      "explore": "orders",
+      "field_name": null,
+      "file_path": "lookml_check/orders.view.lkml",
+      "help_url": "",
+      "kind": "error",
+      "line_number": 2,
+      "message": "Invalid datagroup_trigger daily declared for derived table orders",
+      "model_id": "m",
+      "params": {
+        "__NO_VALIDATE": false,
+        "active_field_name": null,
+        "field_name": null,
+        "ignored": false,
+        "level": "fatal",
+        "transient_or_configuration": false,
+        "userland": false
+      },
+      "sanitized_message": "Invalid datagroup_trigger (?) declared for derived table (?)",
+      "severity": "fatal"
+    }
+  ],
+  "models_not_validated": [],
+  "project_digest": "aa8f8478f77b51c592dd1c3bc0296d592b8685ee"
+}

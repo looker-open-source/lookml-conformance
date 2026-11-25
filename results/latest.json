@@ -31,15 +31,15 @@
         "openmetadata": {
           "outcome": "fail",
           "reasons": [
-            "ecommerce.orders.sql_table_name: expected 'analytics.orders_clean', got 'raw.orders'",
-            "ecommerce.orders.fields: expected ['id', 'status'], got ['id']",
+            "m.orders.sql_table_name: expected 'analytics.orders_clean', got 'raw.orders'",
+            "m.orders.fields: expected ['id', 'status'], got ['id']",
             "views that must not exist were exposed: ['+orders']"
           ]
         },
         "datahub": {
           "outcome": "fail",
           "reasons": [
-            "ecommerce.orders.sql_table_name: expected 'analytics.orders_clean', got 'raw.orders'"
+            "m.orders.sql_table_name: expected 'analytics.orders_clean', got 'raw.orders'"
           ]
         },
         "dagster": {
@@ -60,19 +60,19 @@
         "openmetadata": {
           "outcome": "fail",
           "reasons": [
-            "ecommerce.orders.sql_table_name: expected 'analytics.orders_clean', got 'raw.orders'"
+            "m.orders.sql_table_name: expected 'analytics.orders_clean', got 'raw.orders'"
           ]
         },
         "datahub": {
           "outcome": "fail",
           "reasons": [
-            "ecommerce.orders.sql_table_name: expected 'analytics.orders_clean', got 'raw.orders'"
+            "m.orders.sql_table_name: expected 'analytics.orders_clean', got 'raw.orders'"
           ]
         },
         "dagster": {
           "outcome": "fail",
           "reasons": [
-            "ecommerce.orders.sql_table_name: expected 'analytics.orders_clean', got 'raw.orders'"
+            "m.orders.sql_table_name: expected 'analytics.orders_clean', got 'raw.orders'"
           ]
         }
       }
@@ -169,7 +169,7 @@
     {
       "case": "r06_refinement_included_before_its_base",
       "category": "refinements",
-      "status": "provisional",
+      "status": "confirmed",
       "verdicts": {
         "node-lookml-parser": {
           "outcome": "pass",
@@ -196,7 +196,7 @@
     {
       "case": "r07_field_refinement_keeps_unset_parameters",
       "category": "refinements",
-      "status": "provisional",
+      "status": "confirmed",
       "verdicts": {
         "node-lookml-parser": {
           "outcome": "pass",
@@ -280,7 +280,7 @@
     {
       "case": "r10_final_refinement_blocks_later_ones",
       "category": "refinements",
-      "status": "provisional",
+      "status": "confirmed",
       "verdicts": {
         "node-lookml-parser": {
           "outcome": "fail",
@@ -312,7 +312,7 @@
     {
       "case": "r11_derived_table_refined_parameter_by_parameter",
       "category": "refinements",
-      "status": "provisional",
+      "status": "confirmed",
       "verdicts": {
         "node-lookml-parser": {
           "outcome": "pass",
@@ -339,7 +339,7 @@
     {
       "case": "r12_refinement_without_a_base_view",
       "category": "refinements",
-      "status": "provisional",
+      "status": "confirmed",
       "verdicts": {
         "node-lookml-parser": {
           "outcome": "pass",
@@ -403,22 +403,22 @@
         "openmetadata": {
           "outcome": "fail",
           "reasons": [
-            "ecommerce.orders.sql_table_name: expected 'analytics.orders_clean', got 'raw.orders'",
-            "ecommerce.orders.fields: expected ['id', 'status'], got ['id']"
+            "m.orders.sql_table_name: expected 'analytics.orders_clean', got 'raw.orders'",
+            "m.orders.fields: expected ['id', 'status'], got ['id']"
           ]
         },
         "datahub": {
           "outcome": "fail",
           "reasons": [
-            "ecommerce.orders.sql_table_name: expected 'analytics.orders_clean', got 'raw.orders'",
-            "ecommerce.orders.fields: expected ['id', 'status'], got ['id']"
+            "m.orders.sql_table_name: expected 'analytics.orders_clean', got 'raw.orders'",
+            "m.orders.fields: expected ['id', 'status'], got ['id']"
           ]
         },
         "dagster": {
           "outcome": "fail",
           "reasons": [
-            "ecommerce.orders.sql_table_name: expected 'analytics.orders_clean', got 'raw.orders'",
-            "ecommerce.orders.fields: expected ['id', 'status'], got ['id']"
+            "m.orders.sql_table_name: expected 'analytics.orders_clean', got 'raw.orders'",
+            "m.orders.fields: expected ['id', 'status'], got ['id']"
           ]
         }
       }
@@ -426,7 +426,7 @@
     {
       "case": "i01_wildcard_include_applies_in_path_order",
       "category": "includes",
-      "status": "provisional",
+      "status": "confirmed",
       "verdicts": {
         "node-lookml-parser": {
           "outcome": "pass",
@@ -453,7 +453,7 @@
     {
       "case": "i02_nested_include_expands_in_place",
       "category": "includes",
-      "status": "provisional",
+      "status": "confirmed",
       "verdicts": {
         "node-lookml-parser": {
           "outcome": "fail",
@@ -489,7 +489,7 @@
     {
       "case": "i03_file_included_twice_keeps_first_position",
       "category": "includes",
-      "status": "provisional",
+      "status": "confirmed",
       "verdicts": {
         "node-lookml-parser": {
           "outcome": "pass",
@@ -627,7 +627,7 @@
     {
       "case": "i08_include_cycle_terminates",
       "category": "includes",
-      "status": "provisional",
+      "status": "confirmed",
       "verdicts": {
         "node-lookml-parser": {
           "outcome": "pass",
@@ -677,7 +677,7 @@
     {
       "case": "e01_extends_inherits_the_refined_base",
       "category": "extends",
-      "status": "provisional",
+      "status": "confirmed",
       "verdicts": {
         "node-lookml-parser": {
           "outcome": "pass",
@@ -1082,7 +1082,7 @@
     {
       "case": "p01_single_semicolon_inside_sql_block",
       "category": "syntax",
-      "status": "provisional",
+      "status": "confirmed",
       "verdicts": {
         "node-lookml-parser": {
           "outcome": "fail",

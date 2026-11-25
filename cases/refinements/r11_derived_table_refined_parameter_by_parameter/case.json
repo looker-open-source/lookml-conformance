@@ -2,11 +2,10 @@
   "id": "r11_derived_table_refined_parameter_by_parameter",
   "title": "Refining a derived_table adds parameters without dropping its SQL",
   "rule": "A refinement of derived_table merges the sub-parameters it sets into the base derived_table.",
-  "status": "provisional",
-  "provisional": {
-    "question": "The documentation lists bind_filters, dev_filters, filters and sorts as additive derived table parameters, and says refinements of a PDT's view do not create a new copy of the table. It does not say whether refining derived_table with only datagroup_trigger keeps the base view's sql. Does it?",
-    "pinned_to": "node-lookml-parser 9.1.0 and dagster-looker 0.29.25, which merge derived_table parameter by parameter"
-  },
+  "status": "confirmed",
+  "basis": [
+    "observation"
+  ],
   "citations": [
     {
       "url": "https://docs.cloud.google.com/looker/docs/lookml-refinements",
@@ -22,6 +21,14 @@
     }
   ],
   "rationale": "The documentation recommends refinements for adding to persistent derived tables, and its additive list names derived table sub-parameters, which suggests that derived_table is merged parameter by parameter rather than replaced as a whole. The expectation follows that reading.",
+  "observations": [
+    {
+      "looker_version": "26.24.0",
+      "date": "2026-11-24",
+      "finding": "Looker attached datagroup_trigger: daily to orders's derived_table (reporting Invalid datagroup_trigger daily at orders.view.lkml:2 because the minimal model does not declare datagroup: daily). With datagroup: daily declared (variant s4-r11-dg), Looker kept the base SQL SELECT id FROM raw.orders while applying the datagroup_trigger.",
+      "evidence": "results/looker/2026-11-24/dump/r11_derived_table_refined_parameter_by_parameter"
+    }
+  ],
   "expect": {
     "models": {
       "m": {

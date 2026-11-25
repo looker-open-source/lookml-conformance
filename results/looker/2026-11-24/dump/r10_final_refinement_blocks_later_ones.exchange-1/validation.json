@@ -1,0 +1,51 @@
+{
+  "computation_time": 0.04376482963562012,
+  "errors": [
+    {
+      "code": "",
+      "explore": null,
+      "field_name": null,
+      "file_path": "lookml_check/r_final.view.lkml",
+      "help_url": "",
+      "kind": "error",
+      "line_number": 2,
+      "message": "Refinement not applied to view 'orders' because it was marked final",
+      "model_id": "m",
+      "params": {
+        "__NO_VALIDATE": false,
+        "active_field_name": null,
+        "field_name": null,
+        "ignored": false,
+        "level": "error",
+        "transient_or_configuration": false,
+        "userland": false
+      },
+      "sanitized_message": "Refinement not applied to view 'orders' because it was marked final",
+      "severity": "error"
+    },
+    {
+      "code": "",
+      "explore": null,
+      "field_name": null,
+      "file_path": "lookml_check/r_later.view.lkml",
+      "help_url": "",
+      "kind": "error",
+      "line_number": 2,
+      "message": "Finalized view 'orders' did not allow further refinement",
+      "model_id": "m",
+      "params": {
+        "__NO_VALIDATE": false,
+        "active_field_name": null,
+        "field_name": null,
+        "ignored": false,
+        "level": "error",
+        "transient_or_configuration": false,
+        "userland": false
+      },
+      "sanitized_message": "Finalized view 'orders' did not allow further refinement",
+      "severity": "error"
+    }
+  ],
+  "models_not_validated": [],
+  "project_digest": "66294eb6388f412da1692185026f8a2ea5c9abcf"
+}

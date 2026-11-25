@@ -2,18 +2,30 @@
   "id": "i08_include_cycle_terminates",
   "title": "Mutually including files are processed once each",
   "rule": "Files that include each other are each processed once and resolution terminates.",
-  "status": "provisional",
-  "provisional": {
-    "question": "Looker's resulting order for mutually including files is not documented, and the tool must terminate either way. The expectation b also depends on r06's open question: the model includes a.view.lkml, which includes b.view.lkml before it defines orders, so the refinement in b can be read before the view it refines. If Looker does not apply a refinement read before its base view, orders resolves to raw.orders.",
-    "pinned_to": "node-lookml-parser 9.1.0"
-  },
+  "status": "confirmed",
+  "basis": [
+    "observation"
+  ],
   "citations": [
     {
       "url": "https://docs.cloud.google.com/looker/docs/lookml-refinements#order",
       "quote": "Within a project, refinements are applied in the order in which their files are included."
     }
   ],
-  "order_variants": [["a.view.lkml", "b.view.lkml"]],
+  "observations": [
+    {
+      "looker_version": "26.24.0",
+      "date": "2026-11-24",
+      "finding": "Looker terminated the include cycle without errors or warnings and resolved orders to b in both file-order layouts.",
+      "evidence": "results/looker/2026-11-24/dump/i08_include_cycle_terminates"
+    }
+  ],
+  "order_variants": [
+    [
+      "a.view.lkml",
+      "b.view.lkml"
+    ]
+  ],
   "expect": {
     "models": {
       "m": {

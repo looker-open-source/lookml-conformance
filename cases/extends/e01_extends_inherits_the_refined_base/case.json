@@ -2,11 +2,10 @@
   "id": "e01_extends_inherits_the_refined_base",
   "title": "A view that extends a refined view inherits the refinement",
   "rule": "A view that extends another view inherits that view's refinements in the same model.",
-  "status": "provisional",
-  "provisional": {
-    "question": "The documentation does not say whether extends copies a view before or after its refinements are applied.",
-    "pinned_to": "node-lookml-parser 9.1.0"
-  },
+  "status": "confirmed",
+  "basis": [
+    "observation"
+  ],
   "citations": [
     {
       "url": "https://docs.cloud.google.com/looker/docs/lookml-refinements",
@@ -17,7 +16,20 @@
       "quote": "If there are any conflicts, the extending object will take precedence and override the settings of the object that is being extended."
     }
   ],
-  "order_variants": [["views/ext.view.lkml", "views/refine.view.lkml"]],
+  "observations": [
+    {
+      "looker_version": "26.24.0",
+      "date": "2026-11-24",
+      "finding": "Looker resolved both orders and orders_ext to analytics.orders_clean with fields extra and id and no validator errors. Variant s4-e01b (refinement included after ext.view.lkml) also resolved orders_ext to analytics.orders_clean.",
+      "evidence": "results/looker/2026-11-24/dump/e01_extends_inherits_the_refined_base"
+    }
+  ],
+  "order_variants": [
+    [
+      "views/ext.view.lkml",
+      "views/refine.view.lkml"
+    ]
+  ],
   "expect": {
     "models": {
       "main": {

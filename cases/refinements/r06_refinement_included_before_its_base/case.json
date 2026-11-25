@@ -2,11 +2,10 @@
   "id": "r06_refinement_included_before_its_base",
   "title": "A refinement whose file is included before the base view still applies",
   "rule": "A refinement applies even when the model includes the refining file before the file that defines the view.",
-  "status": "provisional",
-  "provisional": {
-    "question": "The refining file does not include the base view, which the documentation requires and the IDE warns about. Only the model includes both, refinement first. Does Looker still apply the refinement?",
-    "pinned_to": "node-lookml-parser 9.1.0"
-  },
+  "status": "confirmed",
+  "basis": [
+    "observation"
+  ],
   "citations": [
     {
       "url": "https://docs.cloud.google.com/looker/docs/lookml-refinements#using_refinements_in_your_lookml_project",
@@ -17,7 +16,20 @@
       "quote": "The Looker IDE will give you warnings if you try to refine an object that is not included."
     }
   ],
-  "order_variants": [["orders.view.lkml", "r.view.lkml"]],
+  "observations": [
+    {
+      "looker_version": "26.24.0",
+      "date": "2026-11-24",
+      "finding": "Looker resolved orders to refined in both file-order layouts. The validator reported an error on r.view.lkml: Could not find a view named \"orders\" to extend, possible missing include in view file.",
+      "evidence": "results/looker/2026-11-24/dump/r06_refinement_included_before_its_base"
+    }
+  ],
+  "order_variants": [
+    [
+      "orders.view.lkml",
+      "r.view.lkml"
+    ]
+  ],
   "expect": {
     "models": {
       "m": {

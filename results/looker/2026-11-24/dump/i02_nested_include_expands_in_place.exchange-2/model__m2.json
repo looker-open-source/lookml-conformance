@@ -1,0 +1,30 @@
+{
+  "allowed_db_connection_names": [
+    "thelook",
+    "bigquery"
+  ],
+  "can": {
+    "certify": false,
+    "create": true,
+    "destroy": true,
+    "export_ossie": false,
+    "index": true,
+    "show": true,
+    "update": true,
+    "update_field_unlimited_db_connections": true
+  },
+  "explores": [
+    {
+      "description": null,
+      "group_label": "M2",
+      "hidden": false,
+      "label": "Orders",
+      "name": "orders"
+    }
+  ],
+  "has_content": true,
+  "label": "M2",
+  "name": "m2",
+  "project_name": "lookml_check",
+  "unlimited_db_connections": true
+}

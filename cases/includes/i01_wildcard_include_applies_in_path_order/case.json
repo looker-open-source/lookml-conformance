@@ -1,12 +1,11 @@
 {
   "id": "i01_wildcard_include_applies_in_path_order",
   "title": "Files matched by a wildcard include are applied in path order",
-  "rule": "Refinement files matched by one wildcard include apply in lexical path order.",
-  "status": "provisional",
-  "provisional": {
-    "question": "The documentation discourages wildcards with refinements and says their order cannot be controlled. Which order does Looker use?",
-    "pinned_to": "node-lookml-parser 9.1.0 (lexical path order)"
-  },
+  "rule": "Refinement files matched by one wildcard include apply in byte-lexical (case-sensitive ASCII) path order.",
+  "status": "confirmed",
+  "basis": [
+    "observation"
+  ],
   "citations": [
     {
       "url": "https://docs.cloud.google.com/looker/docs/lookml-refinements#order",
@@ -15,6 +14,14 @@
     {
       "url": "https://docs.cloud.google.com/looker/docs/reference/param-model-include#wildcard_examples",
       "quote": "does not allow you to control the order in which each file is included"
+    }
+  ],
+  "observations": [
+    {
+      "looker_version": "26.24.0",
+      "date": "2026-11-24",
+      "finding": "Looker resolved orders to from_b with no validator errors. Variant s4-i01b (renaming b_r.view.lkml to B_r.view.lkml) resolved to from_a, showing byte-lexical (ASCII) order where B_r sorts before a_r.",
+      "evidence": "results/looker/2026-11-24/dump/i01_wildcard_include_applies_in_path_order"
     }
   ],
   "expect": {

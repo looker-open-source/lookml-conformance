@@ -1,0 +1,45 @@
+{
+  "computation_time": 0.044915199279785156,
+  "errors": [
+    {
+      "code": "",
+      "explore": null,
+      "field_name": null,
+      "file_path": "lookml_check/r.view.lkml",
+      "help_url": "",
+      "kind": "error",
+      "line_number": 1,
+      "message": "Undefined view 'ghost' referenced in refinement",
+      "model_id": "m",
+      "params": {
+        "__NO_VALIDATE": false,
+        "active_field_name": null,
+        "field_name": null,
+        "ignored": false,
+        "level": "error",
+        "transient_or_configuration": false,
+        "userland": false
+      },
+      "sanitized_message": "Undefined view 'ghost' referenced in refinement",
+      "severity": "error"
+    },
+    {
+      "code": "",
+      "explore": null,
+      "field_name": null,
+      "file_path": "lookml_check/r.view.lkml",
+      "help_url": "",
+      "kind": "error",
+      "line_number": 1,
+      "message": "Could not find a view named \"ghost\" to extend, possible missing include in view file.",
+      "model_id": null,
+      "params": {
+        "level": "error"
+      },
+      "sanitized_message": "Could not find a view named \"ghost\" to extend, possible missing include in view file.",
+      "severity": "error"
+    }
+  ],
+  "models_not_validated": [],
+  "project_digest": "629db13bf784dea373edf6ad1554c9f92bb21638"
+}

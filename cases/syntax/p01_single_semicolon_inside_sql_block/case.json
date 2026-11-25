@@ -2,11 +2,10 @@
   "id": "p01_single_semicolon_inside_sql_block",
   "title": "A single semicolon inside a SQL block is kept verbatim",
   "rule": "SQL blocks end only at ;;, so a single ; inside the SQL is part of the SQL.",
-  "status": "provisional",
-  "provisional": {
-    "question": "Every SQL block in the documentation's examples ends with ;;, but no page states that ;; is what ends a SQL block or that a single ; inside one is kept. Does Looker keep a single ; inside a SQL block?",
-    "pinned_to": "lkml 1.3.7, the LookML parser DataHub, OpenMetadata and Dagster use, which ends a SQL block only at ;;"
-  },
+  "status": "confirmed",
+  "basis": [
+    "observation"
+  ],
   "citations": [
     {
       "url": "https://docs.cloud.google.com/looker/docs/reference/param-field-sql#sql_for_dimensions",
@@ -17,7 +16,15 @@
       "quote": "Declares the SQL query for a derived table."
     }
   ],
-  "rationale": "The case's SQL is valid SQL with a semicolon inside a string literal. The citation that stated the rule, a Looker Community article, can no longer be fetched, so the case is provisional until Looker is checked.",
+  "rationale": "The case's SQL is valid SQL with a semicolon inside a string literal. Verified directly against Looker 26.24.0.",
+  "observations": [
+    {
+      "looker_version": "26.24.0",
+      "date": "2026-11-24",
+      "finding": "Looker generated WITH orders AS (SELECT id FROM raw.orders WHERE note != ';') and SELECT REGEXP_REPLACE(orders.note, ';', '') with no validator errors.",
+      "evidence": "results/looker/2026-11-24/dump/p01_single_semicolon_inside_sql_block"
+    }
+  ],
   "expect": {
     "models": {
       "m": {

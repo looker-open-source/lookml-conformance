@@ -1,0 +1,29 @@
+{
+  "computation_time": 0.04615283012390137,
+  "errors": [
+    {
+      "code": "",
+      "explore": "orders",
+      "field_name": null,
+      "file_path": "lookml_check/orders.view.lkml",
+      "help_url": "",
+      "kind": "error",
+      "line_number": 2,
+      "message": "No trigger mechanism for datagroup daily in model m declared as datagroup_trigger. Regeneration of table orders will not be automatically triggered",
+      "model_id": "m",
+      "params": {
+        "__NO_VALIDATE": false,
+        "active_field_name": null,
+        "field_name": null,
+        "ignored": false,
+        "level": "warning",
+        "transient_or_configuration": false,
+        "userland": false
+      },
+      "sanitized_message": "No trigger mechanism for datagroup (?) in model (?) declared as datagroup_trigger. Regeneration of table (?) will not be automatically triggered",
+      "severity": "warning"
+    }
+  ],
+  "models_not_validated": [],
+  "project_digest": "8d80454c0fc0a8987d9de45a29bff351ad059ff8"
+}
