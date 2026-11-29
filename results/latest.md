@@ -1,4 +1,4 @@
-# LookML conformance scorecard, 2026-10-20
+# LookML conformance scorecard, 2026-11-29
 
 ✅ pass · ❌ fail · ⚠️ adapter error · N/A not applicable (the tool does not produce that output). *confirmed* cases follow from the cited Looker documentation; *provisional* cases cover behavior the documentation leaves open and are pinned to a named public source.
 
@@ -6,10 +6,10 @@
 
 | Tool | Version | confirmed | All |
 | --- | --- | --- | --- |
-| node-lookml-parser | `9.1.0` | 27 / 35 | **27 / 35** |
-| OpenMetadata | `2.0.5.0` | 7 / 35 | **7 / 35** |
-| DataHub | `1.7.0.14` | 15 / 35 | **15 / 35** |
-| Dagster | `0.29.25` | 21 / 40 | **21 / 40** |
+| node-lookml-parser | `9.1.0` | 28 / 36 | **28 / 36** |
+| OpenMetadata | `2.0.5.0` | 7 / 36 | **7 / 36** |
+| DataHub | `1.7.0.14` | 15 / 36 | **15 / 36** |
+| Dagster | `0.29.25` | 21 / 41 | **21 / 41** |
 
 ## Results
 
@@ -43,6 +43,7 @@
 | `e03_multiple_extends_last_listed_wins` | confirmed | ✅ | ❌ | ❌ | ✅ |
 | `e04_child_overrides_extended_bases` | confirmed | ✅ | ❌ | ❌ | ❌ |
 | `m01_model_without_the_refinement_sees_the_base` | confirmed | ✅ | ❌ | ❌ | ❌ |
+| `m02_same_view_name_in_two_models` | confirmed | ✅ | ❌ | ❌ | ❌ |
 | `x01_explore_view_name_binds_base_view` | confirmed | ✅ | N/A | N/A | ✅ |
 | `x02_explore_from_and_join_from_bind_views` | confirmed | ✅ | N/A | N/A | ✅ |
 | `c01_manifest_constant_in_sql_table_name` | confirmed | ❌ | ✅ | ✅ | ❌ |
@@ -68,7 +69,7 @@
 - `r03_two_models_refine_one_view_differently` · **Dagster**: main.orders.sql_table_name: expected 'analytics.orders_clean', got 'scratch.orders_test'
 - `r04_later_include_wins` · **OpenMetadata**: m.orders.sql_table_name: expected 'from_a', got 'raw.orders'
 - `r04_later_include_wins` · **DataHub**: m.orders.sql_table_name: expected 'from_a', got 'raw.orders'
-- `r04_later_include_wins` · **Dagster**: as written: m.orders.sql_table_name: expected 'from_a', got 'from_b'; a.view.lkml and b.view.lkml exchanged: pass
+- `r04_later_include_wins` · **Dagster**: as written: pass; a.view.lkml and b.view.lkml exchanged: m.orders.sql_table_name: expected 'from_a', got 'from_b'
 - `r05_last_refinement_in_file_wins` · **OpenMetadata**: m.orders.sql_table_name: expected 'second', got 'raw.orders'
 - `r05_last_refinement_in_file_wins` · **DataHub**: m.orders.sql_table_name: expected 'second', got 'raw.orders'
 - `r06_refinement_included_before_its_base` · **OpenMetadata**: m.orders.sql_table_name: expected 'refined', got 'raw.orders'
@@ -92,10 +93,10 @@
 - `i02_nested_include_expands_in_place` · **node-lookml-parser**: m1.orders.sql_table_name: expected 'a', got 'b'
 - `i02_nested_include_expands_in_place` · **OpenMetadata**: m1.orders.sql_table_name: expected 'a', got 'raw.orders'; m2.orders.sql_table_name: expected 'c', got 'raw.orders'
 - `i02_nested_include_expands_in_place` · **DataHub**: m1.orders.sql_table_name: expected 'a', got 'raw.orders'; m2.orders.sql_table_name: expected 'c', got 'raw.orders'
-- `i02_nested_include_expands_in_place` · **Dagster**: as written: m1.orders.sql_table_name: expected 'a', got 'b'; as written: m2.orders.sql_table_name: expected 'c', got 'b'; ra.view.lkml and rb.view.lkml exchanged: m2.orders.sql_table_name: expected 'c', got 'a'; rb.view.lkml and rc.view.lkml exchanged: m1.orders.sql_table_name: expected 'a', got 'c'
+- `i02_nested_include_expands_in_place` · **Dagster**: as written: m2.orders.sql_table_name: expected 'c', got 'a'; ra.view.lkml and rb.view.lkml exchanged: m1.orders.sql_table_name: expected 'a', got 'b'; ra.view.lkml and rb.view.lkml exchanged: m2.orders.sql_table_name: expected 'c', got 'b'; rb.view.lkml and rc.view.lkml exchanged: m2.orders.sql_table_name: expected 'c', got 'a'
 - `i03_file_included_twice_keeps_first_position` · **OpenMetadata**: m.orders.sql_table_name: expected 'a', got 'raw.orders'
 - `i03_file_included_twice_keeps_first_position` · **DataHub**: m.orders.sql_table_name: expected 'a', got 'raw.orders'
-- `i03_file_included_twice_keeps_first_position` · **Dagster**: as written: m.orders.sql_table_name: expected 'a', got 'b'; ra.view.lkml and rb.view.lkml exchanged: pass
+- `i03_file_included_twice_keeps_first_position` · **Dagster**: as written: pass; ra.view.lkml and rb.view.lkml exchanged: m.orders.sql_table_name: expected 'a', got 'b'
 - `i04_relative_include_resolves_from_the_including_file` · **OpenMetadata**: m.orders.sql_table_name: expected 'rel', got 'raw.orders'
 - `i04_relative_include_resolves_from_the_including_file` · **DataHub**: m.orders.sql_table_name: expected 'rel', got 'raw.orders'
 - `i05_project_wildcards_do_not_reach_imported_projects` · **node-lookml-parser**: m.orders.sql_table_name: expected 'raw.orders', got 'imported'
@@ -119,15 +120,18 @@
 - `m01_model_without_the_refinement_sees_the_base` · **OpenMetadata**: refined.orders.sql_table_name: expected 'analytics.orders_clean', got 'raw.orders'; views that must not exist were exposed: ['+orders']
 - `m01_model_without_the_refinement_sees_the_base` · **DataHub**: refined.orders.sql_table_name: expected 'analytics.orders_clean', got 'raw.orders'
 - `m01_model_without_the_refinement_sees_the_base` · **Dagster**: plain.orders.sql_table_name: expected 'raw.orders', got 'analytics.orders_clean'
+- `m02_same_view_name_in_two_models` · **OpenMetadata**: finance.orders.sql_table_name: expected 'finance.orders', got 'marketing.orders'; finance.orders.fields: expected ['amount', 'id'], got ['channel', 'id']
+- `m02_same_view_name_in_two_models` · **DataHub**: marketing.orders.sql_table_name: expected 'marketing.orders', got 'finance.orders'; marketing.orders.fields: expected ['channel', 'id'], got ['amount', 'id']
+- `m02_same_view_name_in_two_models` · **Dagster**: finance.orders.sql_table_name: expected 'finance.orders', got 'marketing.orders'; finance.orders.fields: expected ['amount', 'id'], got ['channel', 'id']
 - `c01_manifest_constant_in_sql_table_name` · **node-lookml-parser**: m.orders.sql_table_name: expected 'analytics_prod.orders', got '@{ANALYTICS_SCHEMA}.orders'
 - `c01_manifest_constant_in_sql_table_name` · **Dagster**: m.orders.sql_table_name: expected 'analytics_prod.orders', got '@{ANALYTICS_SCHEMA}.orders'
 - `c02_manifest_constant_in_derived_table_sql` · **node-lookml-parser**: m.orders.derived_table.sql: expected 'SELECT id FROM `bq_project.raw.orders`', got 'SELECT id FROM `@{RAW_DATASET}.orders`'
 - `c02_manifest_constant_in_derived_table_sql` · **Dagster**: m.orders.derived_table.sql: expected 'SELECT id FROM `bq_project.raw.orders`', got 'SELECT id FROM `@{RAW_DATASET}.orders`'
-- `l01_derived_table_reads_view_table` · **OpenMetadata**: as written: m.order_facts.upstream_tables: expected ['raw.orders'], got []; reported upstream: []; views/order_facts.view.lkml and views/orders.view.lkml exchanged: pass
+- `l01_derived_table_reads_view_table` · **OpenMetadata**: as written: pass; views/order_facts.view.lkml and views/orders.view.lkml exchanged: m.order_facts.upstream_tables: expected ['raw.orders'], got []; reported upstream: []
 - `l02_chained_derived_tables_reach_the_base_table` · **OpenMetadata**: m.orders_rollup_repeat.upstream_tables: expected ['raw.orders'], got []; reported upstream: []
 - `l03_derived_table_reads_a_table_and_a_view` · **OpenMetadata**: as written: m.orders_by_customer.upstream_tables: expected ['raw.customers', 'raw.orders'], got []; reported upstream: []; views/orders.view.lkml and views/orders_by_customer.view.lkml exchanged: pass
 - `l03_derived_table_reads_a_table_and_a_view` · **Dagster**: m.orders_by_customer.upstream_tables: expected ['raw.customers', 'raw.orders'], got ['raw.orders']; reported upstream: ['view orders']
-- `l04_reference_follows_the_refined_table` · **OpenMetadata**: as written: m.orders_rollup.upstream_tables: expected ['analytics.orders_clean'], got ['raw.orders']; reported upstream: ['table raw.orders']; views/orders.view.lkml and views/orders_rollup.view.lkml exchanged: m.orders_rollup.upstream_tables: expected ['analytics.orders_clean'], got []; reported upstream: []; views/orders_refinements.view.lkml and views/orders_rollup.view.lkml exchanged: m.orders_rollup.upstream_tables: expected ['analytics.orders_clean'], got ['raw.orders']; reported upstream: ['table raw.orders']
+- `l04_reference_follows_the_refined_table` · **OpenMetadata**: as written: m.orders_rollup.upstream_tables: expected ['analytics.orders_clean'], got []; reported upstream: []; views/orders.view.lkml and views/orders_rollup.view.lkml exchanged: m.orders_rollup.upstream_tables: expected ['analytics.orders_clean'], got ['raw.orders']; reported upstream: ['table raw.orders']; views/orders_refinements.view.lkml and views/orders_rollup.view.lkml exchanged: m.orders_rollup.upstream_tables: expected ['analytics.orders_clean'], got []; reported upstream: []
 - `l04_reference_follows_the_refined_table` · **DataHub**: m.orders_rollup.upstream_tables: expected ['analytics.orders_clean'], got ['raw.orders']; reported upstream: ['view orders']
 - `l05_native_derived_table_reads_its_explore` · **OpenMetadata**: m.orders_by_country.upstream_tables: expected ['raw.orders', 'raw.users'], got []; reported upstream: []
 - `l05_native_derived_table_reads_its_explore` · **Dagster**: m.orders_by_country.upstream_tables: expected ['raw.orders', 'raw.users'], got ['orders_by_country']; reported upstream: ['table orders_by_country']

@@ -14,12 +14,12 @@ expectation is pinned to.
 | [Refinements](#refinements) | 14 | 14 | 0 |
 | [Includes](#includes) | 9 | 9 | 0 |
 | [Extends](#extends) | 4 | 4 | 0 |
-| [Model scope](#model-scope) | 1 | 1 | 0 |
+| [Model scope](#model-scope) | 2 | 2 | 0 |
 | [Explores](#explores) | 2 | 2 | 0 |
 | [Constants](#constants) | 2 | 2 | 0 |
 | [Lineage](#lineage) | 5 | 5 | 0 |
 | [Syntax](#syntax) | 3 | 3 | 0 |
-| **Total** | 40 | 40 | 0 |
+| **Total** | 41 | 41 | 0 |
 
 ## Refinements
 
@@ -418,6 +418,20 @@ Rule: A refinement does not leak into a model that does not include the refining
 > Use the include parameter in a model file to specify the dashboard and view files that will be available to that model.<br>[param-model-include#including_views_and_dashboards_in_a_model](https://docs.cloud.google.com/looker/docs/reference/param-model-include#including_views_and_dashboards_in_a_model)
 
 Files: [`case.json`](cases/model_scope/m01_model_without_the_refinement_sees_the_base/case.json) · [`project/`](cases/model_scope/m01_model_without_the_refinement_sees_the_base/project)
+
+### `m02_same_view_name_in_two_models`
+
+**Two models can each include their own view with the same name.** *confirmed · documentation*
+
+Rule: A view name only has to be unique within a model; each model sees the declaration in the file its includes reach.
+
+> View names must be unique within any given model<br>[param-view-view](https://docs.cloud.google.com/looker/docs/reference/param-view-view)
+
+> Use the include parameter in a model file to specify the dashboard and view files that will be available to that model.<br>[param-model-include#including_views_and_dashboards_in_a_model](https://docs.cloud.google.com/looker/docs/reference/param-model-include#including_views_and_dashboards_in_a_model)
+
+Why: Production estates often keep several copies of a view under one name (one per dashboard folder or team) and let each model's include choose one. A resolver that indexes views by name across the repository returns the same declaration to every model.
+
+Files: [`case.json`](cases/model_scope/m02_same_view_name_in_two_models/case.json) · [`project/`](cases/model_scope/m02_same_view_name_in_two_models/project)
 
 ## Explores
 

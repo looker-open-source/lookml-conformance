@@ -1,0 +1,38 @@
+{
+  "id": "m02_same_view_name_in_two_models",
+  "title": "Two models can each include their own view with the same name",
+  "rule": "A view name only has to be unique within a model; each model sees the declaration in the file its includes reach.",
+  "status": "confirmed",
+  "basis": ["documentation"],
+  "rationale": "Production estates often keep several copies of a view under one name (one per dashboard folder or team) and let each model's include choose one. A resolver that indexes views by name across the repository returns the same declaration to every model.",
+  "citations": [
+    {
+      "url": "https://docs.cloud.google.com/looker/docs/reference/param-view-view",
+      "quote": "View names must be unique within any given model"
+    },
+    {
+      "url": "https://docs.cloud.google.com/looker/docs/reference/param-model-include#including_views_and_dashboards_in_a_model",
+      "quote": "Use the include parameter in a model file to specify the dashboard and view files that will be available to that model."
+    }
+  ],
+  "expect": {
+    "models": {
+      "finance": {
+        "views": {
+          "orders": {
+            "sql_table_name": "finance.orders",
+            "fields": ["amount", "id"]
+          }
+        }
+      },
+      "marketing": {
+        "views": {
+          "orders": {
+            "sql_table_name": "marketing.orders",
+            "fields": ["channel", "id"]
+          }
+        }
+      }
+    }
+  }
+}

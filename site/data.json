@@ -1,11 +1,11 @@
 {
- "date": "2026-10-20",
+ "date": "2026-11-29",
  "suite": {
-  "cases": 40,
-  "confirmed": 40,
+  "cases": 41,
+  "confirmed": 41,
   "provisional": 0,
-  "citations": 79,
-  "pages": 16
+  "citations": 81,
+  "pages": 17
  },
  "categories": [
   {
@@ -52,12 +52,12 @@
    "version": "9.1.0",
    "score": {
     "all": {
-     "passed": 27,
-     "applicable": 35
+     "passed": 28,
+     "applicable": 36
     },
     "confirmed": {
-     "passed": 27,
-     "applicable": 35
+     "passed": 28,
+     "applicable": 36
     },
     "provisional": {
      "passed": 0,
@@ -76,11 +76,11 @@
    "score": {
     "all": {
      "passed": 7,
-     "applicable": 35
+     "applicable": 36
     },
     "confirmed": {
      "passed": 7,
-     "applicable": 35
+     "applicable": 36
     },
     "provisional": {
      "passed": 0,
@@ -99,11 +99,11 @@
    "score": {
     "all": {
      "passed": 15,
-     "applicable": 35
+     "applicable": 36
     },
     "confirmed": {
      "passed": 15,
-     "applicable": 35
+     "applicable": 36
     },
     "provisional": {
      "passed": 0,
@@ -122,11 +122,11 @@
    "score": {
     "all": {
      "passed": 21,
-     "applicable": 40
+     "applicable": 41
     },
     "confirmed": {
      "passed": 21,
-     "applicable": 40
+     "applicable": 41
     },
     "provisional": {
      "passed": 0,
@@ -486,8 +486,8 @@
     "dagster": {
      "outcome": "fail",
      "reasons": [
-      "as written: m.orders.sql_table_name: expected 'from_a', got 'from_b'",
-      "a.view.lkml and b.view.lkml exchanged: pass"
+      "as written: pass",
+      "a.view.lkml and b.view.lkml exchanged: m.orders.sql_table_name: expected 'from_a', got 'from_b'"
      ]
     }
    }
@@ -1574,10 +1574,10 @@
     "dagster": {
      "outcome": "fail",
      "reasons": [
-      "as written: m1.orders.sql_table_name: expected 'a', got 'b'",
-      "as written: m2.orders.sql_table_name: expected 'c', got 'b'",
-      "ra.view.lkml and rb.view.lkml exchanged: m2.orders.sql_table_name: expected 'c', got 'a'",
-      "rb.view.lkml and rc.view.lkml exchanged: m1.orders.sql_table_name: expected 'a', got 'c'"
+      "as written: m2.orders.sql_table_name: expected 'c', got 'a'",
+      "ra.view.lkml and rb.view.lkml exchanged: m1.orders.sql_table_name: expected 'a', got 'b'",
+      "ra.view.lkml and rb.view.lkml exchanged: m2.orders.sql_table_name: expected 'c', got 'b'",
+      "rb.view.lkml and rc.view.lkml exchanged: m2.orders.sql_table_name: expected 'c', got 'a'"
      ]
     }
    }
@@ -1667,8 +1667,8 @@
     "dagster": {
      "outcome": "fail",
      "reasons": [
-      "as written: m.orders.sql_table_name: expected 'a', got 'b'",
-      "ra.view.lkml and rb.view.lkml exchanged: pass"
+      "as written: pass",
+      "ra.view.lkml and rb.view.lkml exchanged: m.orders.sql_table_name: expected 'a', got 'b'"
      ]
     }
    }
@@ -2625,6 +2625,108 @@
    }
   },
   {
+   "id": "m02_same_view_name_in_two_models",
+   "category": "model_scope",
+   "title": "Two models can each include their own view with the same name",
+   "rule": "A view name only has to be unique within a model; each model sees the declaration in the file its includes reach.",
+   "status": "confirmed",
+   "basis": [
+    "documentation"
+   ],
+   "citations": [
+    {
+     "url": "https://docs.cloud.google.com/looker/docs/reference/param-view-view",
+     "quote": "View names must be unique within any given model",
+     "label": "param-view-view"
+    },
+    {
+     "url": "https://docs.cloud.google.com/looker/docs/reference/param-model-include#including_views_and_dashboards_in_a_model",
+     "quote": "Use the include parameter in a model file to specify the dashboard and view files that will be available to that model.",
+     "label": "param-model-include#including_views_and_dashboards_in_a_model"
+    }
+   ],
+   "rationale": "Production estates often keep several copies of a view under one name (one per dashboard folder or team) and let each model's include choose one. A resolver that indexes views by name across the repository returns the same declaration to every model.",
+   "provisional": null,
+   "observations": [],
+   "invalid_in_looker": false,
+   "unordered": [],
+   "order_variants": [],
+   "expect": {
+    "models": {
+     "finance": {
+      "views": {
+       "orders": {
+        "sql_table_name": "finance.orders",
+        "fields": [
+         "amount",
+         "id"
+        ]
+       }
+      },
+      "explores": {}
+     },
+     "marketing": {
+      "views": {
+       "orders": {
+        "sql_table_name": "marketing.orders",
+        "fields": [
+         "channel",
+         "id"
+        ]
+       }
+      },
+      "explores": {}
+     }
+    },
+    "absent_views": []
+   },
+   "files": [
+    {
+     "path": "finance/orders.view.lkml",
+     "content": "view: orders {\n  sql_table_name: finance.orders ;;\n  dimension: id { sql: ${TABLE}.id ;; }\n  dimension: amount { sql: ${TABLE}.amount ;; }\n}\n"
+    },
+    {
+     "path": "finance.model.lkml",
+     "content": "connection: \"wh\"\ninclude: \"/finance/orders.view.lkml\"\nexplore: orders {}\n"
+    },
+    {
+     "path": "marketing/orders.view.lkml",
+     "content": "view: orders {\n  sql_table_name: marketing.orders ;;\n  dimension: id { sql: ${TABLE}.id ;; }\n  dimension: channel { sql: ${TABLE}.channel ;; }\n}\n"
+    },
+    {
+     "path": "marketing.model.lkml",
+     "content": "connection: \"wh\"\ninclude: \"/marketing/orders.view.lkml\"\nexplore: orders {}\n"
+    }
+   ],
+   "verdicts": {
+    "node-lookml-parser": {
+     "outcome": "pass",
+     "reasons": []
+    },
+    "openmetadata": {
+     "outcome": "fail",
+     "reasons": [
+      "finance.orders.sql_table_name: expected 'finance.orders', got 'marketing.orders'",
+      "finance.orders.fields: expected ['amount', 'id'], got ['channel', 'id']"
+     ]
+    },
+    "datahub": {
+     "outcome": "fail",
+     "reasons": [
+      "marketing.orders.sql_table_name: expected 'marketing.orders', got 'finance.orders'",
+      "marketing.orders.fields: expected ['channel', 'id'], got ['amount', 'id']"
+     ]
+    },
+    "dagster": {
+     "outcome": "fail",
+     "reasons": [
+      "finance.orders.sql_table_name: expected 'finance.orders', got 'marketing.orders'",
+      "finance.orders.fields: expected ['amount', 'id'], got ['channel', 'id']"
+     ]
+    }
+   }
+  },
+  {
    "id": "x01_explore_view_name_binds_base_view",
    "category": "explores",
    "title": "An explore with view_name resolves its base view and its refinements",
@@ -3041,8 +3143,8 @@
     "openmetadata": {
      "outcome": "fail",
      "reasons": [
-      "as written: m.order_facts.upstream_tables: expected ['raw.orders'], got []; reported upstream: []",
-      "views/order_facts.view.lkml and views/orders.view.lkml exchanged: pass"
+      "as written: pass",
+      "views/order_facts.view.lkml and views/orders.view.lkml exchanged: m.order_facts.upstream_tables: expected ['raw.orders'], got []; reported upstream: []"
      ]
     },
     "datahub": {
@@ -3304,9 +3406,9 @@
     "openmetadata": {
      "outcome": "fail",
      "reasons": [
-      "as written: m.orders_rollup.upstream_tables: expected ['analytics.orders_clean'], got ['raw.orders']; reported upstream: ['table raw.orders']",
-      "views/orders.view.lkml and views/orders_rollup.view.lkml exchanged: m.orders_rollup.upstream_tables: expected ['analytics.orders_clean'], got []; reported upstream: []",
-      "views/orders_refinements.view.lkml and views/orders_rollup.view.lkml exchanged: m.orders_rollup.upstream_tables: expected ['analytics.orders_clean'], got ['raw.orders']; reported upstream: ['table raw.orders']"
+      "as written: m.orders_rollup.upstream_tables: expected ['analytics.orders_clean'], got []; reported upstream: []",
+      "views/orders.view.lkml and views/orders_rollup.view.lkml exchanged: m.orders_rollup.upstream_tables: expected ['analytics.orders_clean'], got ['raw.orders']; reported upstream: ['table raw.orders']",
+      "views/orders_refinements.view.lkml and views/orders_rollup.view.lkml exchanged: m.orders_rollup.upstream_tables: expected ['analytics.orders_clean'], got []; reported upstream: []"
      ]
     },
     "datahub": {

@@ -19,14 +19,14 @@ Results and case explorer: https://looker-open-source.github.io/lookml-conforman
 
 ## Results
 
-Released versions, scored on 2026-10-20 on macOS (APFS) ([full scorecard](results/latest.md)):
+Released versions, scored on 2026-11-29 on Linux (ext4) ([full scorecard](results/latest.md)). The 160 verdicts on the original 40 cases are identical to the 2026-10-20 run on macOS (APFS):
 
 | Tool | Version | Confirmed | All |
 | --- | --- | ---: | ---: |
-| [node-lookml-parser](https://github.com/fabio-looker/node-lookml-parser) | `lookml-parser` 9.1.0 | 27 / 35 | **27 / 35** |
-| [Dagster](https://github.com/dagster-io/dagster) | `dagster-looker` 0.29.25 | 21 / 40 | **21 / 40** |
-| [DataHub](https://github.com/datahub-project/datahub) | `acryl-datahub[lookml]` 1.7.0.14 | 15 / 35 | **15 / 35** |
-| [OpenMetadata](https://github.com/open-metadata/OpenMetadata) | `openmetadata-ingestion[looker]` 2.0.5.0 | 7 / 35 | **7 / 35** |
+| [node-lookml-parser](https://github.com/fabio-looker/node-lookml-parser) | `lookml-parser` 9.1.0 | 28 / 36 | **28 / 36** |
+| [Dagster](https://github.com/dagster-io/dagster) | `dagster-looker` 0.29.25 | 21 / 41 | **21 / 41** |
+| [DataHub](https://github.com/datahub-project/datahub) | `acryl-datahub[lookml]` 1.7.0.14 | 15 / 36 | **15 / 36** |
+| [OpenMetadata](https://github.com/open-metadata/OpenMetadata) | `openmetadata-ingestion[looker]` 2.0.5.0 | 7 / 36 | **7 / 36** |
 
 A case applies to a tool only when the tool emits what the case checks:
 
@@ -46,7 +46,7 @@ Each adapter runs its tool the way a user runs it and reports what that run prod
 - DataHub: the adapter runs `LookMLSource` over the whole project, as `datahub ingest` does. The
   source emits one entity per view, not one per model: it reads the model files in path order, and
   the first model that includes a view decides what the entity holds. The adapter reports that
-  entity under every model that includes the view, so r03 and m01 fail for any tool version that
+  entity under every model that includes the view, so r03, m01 and m02 fail for any tool version that
   emits one entity for a view two models resolve differently. Two options differ from the
   source's defaults: `process_refinements` is on (the default is off), so that the refinement
   resolver runs, and `emit_reachable_views_only` is off (the default is on), so that views no
@@ -93,14 +93,14 @@ _None listed yet._
 
 ## Cases
 
-40 cases in eight categories. [CASES.md](CASES.md) lists each one with its rule and quotes.
+41 cases in eight categories. [CASES.md](CASES.md) lists each one with its rule and quotes.
 
 | Category | Cases | What it covers |
 | --- | ---: | --- |
 | Refinements | 14 | Overrides, field-level merges, include order, order within a file, additive `filters`, `final: yes`, `derived_table` merges |
 | Includes | 9 | Wildcards, nested includes, relative paths, imported projects, cycles, dashboard files |
 | Extends | 4 | Several parents, `extends` added by a refinement, child overrides |
-| Model scope | 1 | A refinement does not leak into a model that does not include it |
+| Model scope | 2 | A refinement does not leak into a model that does not include it; two models can each include their own view of the same name |
 | Explores | 2 | `view_name`, `from`, join `from`, explore refinements |
 | Constants | 2 | `@{NAME}` in `sql_table_name` and derived table SQL |
 | Lineage | 5 | `${view.SQL_TABLE_NAME}` in derived tables, chains of derived tables, references to refined views, native derived tables |
@@ -125,7 +125,7 @@ the Looker documentation it comes from, and lists the expected resolution per mo
 }
 ```
 
-All 40 cases are **confirmed**: 29 follow directly from the quoted Looker documentation (`basis: ["documentation"]`), and the remaining 11 cover behavior the documentation leaves open and were verified against Looker `26.24.0` (`basis: ["observation"]`, [notes](results/looker/2026-11-24/NOTES.md)) through the [Looker adapter](docs/looker-adapter.md) ([procedure](docs/confirming-provisional-cases.md)).
+All 41 cases are **confirmed**: 30 follow directly from the quoted Looker documentation (`basis: ["documentation"]`), and the remaining 11 cover behavior the documentation leaves open and were verified against Looker `26.24.0` (`basis: ["observation"]`, [notes](results/looker/2026-11-24/NOTES.md)) through the [Looker adapter](docs/looker-adapter.md) ([procedure](docs/confirming-provisional-cases.md)).
 `lookml-conformance check-citations` fetches every cited page and fails if a
 quote is no longer on it.
 
