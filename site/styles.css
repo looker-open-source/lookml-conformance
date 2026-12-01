@@ -112,34 +112,34 @@ pre { font-size: 12.5px; line-height: 1.6; }
 
 /* Matrix */
 .scroll { position: relative; overflow-x: auto; padding-bottom: 8px; }
-.matrix { display: flex; flex-direction: column; gap: 3px; width: max-content; }
-.matrix__groups, .matrix__row, .matrix__ids { display: flex; gap: 3px; align-items: center; }
+.matrix { --lead: 176px; --score: 88px; --gap: 3px; --cell-min: 15px; display: flex; flex-direction: column; gap: 3px; width: 100%; min-width: calc(var(--lead) + var(--cases, 41) * var(--cell-min) + (var(--cases, 41) + 1) * var(--gap) + var(--score)); }
+.matrix__groups, .matrix__row, .matrix__ids { display: grid; grid-template-columns: var(--lead) repeat(var(--cases, 41), minmax(var(--cell-min), 1fr)) var(--score); column-gap: var(--gap); align-items: center; }
 .matrix__groups { align-items: end; margin-bottom: 10px; }
-.matrix__lead { width: 200px; flex: none; padding-right: 12px; position: sticky; left: 0; z-index: 1; background: var(--paper); align-self: stretch; display: flex; flex-direction: column; justify-content: center; }
-.matrix__group { flex: none; border-top: 1px solid var(--rule); padding-top: 6px; font: 12px/15px var(--mono); }
+.matrix__lead { padding-right: 12px; position: sticky; left: 0; z-index: 1; background: var(--paper); align-self: stretch; display: flex; flex-direction: column; justify-content: center; }
+.matrix__group { min-width: 0; border-top: 1px solid var(--rule); padding-top: 6px; font: 12px/15px var(--mono); }
 .matrix__group--none { border-top: 2px solid var(--fail); }
 .matrix__group--one { border-top: 2px solid var(--ink); }
 .matrix__group--all { border-top: 2px solid var(--pass); }
-.matrix__score-head { width: 84px; flex: none; margin-left: 9px; font: 12px/15px var(--mono); color: var(--muted); text-align: right; }
+.matrix__score-head { padding-left: 9px; font: 12px/15px var(--mono); color: var(--muted); text-align: right; }
 a.matrix__lead { text-decoration: none; color: var(--ink); }
 a.matrix__lead .matrix__name { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 a.matrix__lead:hover .matrix__name { color: var(--pass-text); }
 .kind { display: block; font: 500 11px/1.4 var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
 .matrix__name { display: block; font-size: 18px; font-weight: 500; line-height: 1.2; }
-.cell { display: block; width: 18px; height: 36px; flex: none; }
+.cell { display: block; width: 100%; height: 36px; }
 .cell[data-case], .matrix__id { cursor: pointer; }
 .cell[data-case]:hover { outline: 2px solid var(--ink); outline-offset: 1px; }
 .cell--pass { background: var(--pass); }
 .cell--fail, .cell--error { background: var(--fail); }
 .cell--na { background: radial-gradient(circle, var(--na) 0 2px, transparent 2.5px); }
-.matrix__score { width: 84px; flex: none; margin-left: 9px; text-align: right; font-size: 24px; font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.matrix__score { padding-left: 9px; text-align: right; font-size: 24px; font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .matrix__score span { font-size: 15px; color: var(--muted); }
 .matrix__ids { margin-top: 8px; align-items: start; }
 .matrix__ids .matrix__lead { font: 11px/1 var(--mono); color: var(--muted); }
-.matrix__id { width: 18px; flex: none; writing-mode: vertical-rl; transform: rotate(180deg); font: 11px/18px var(--mono); color: var(--muted); text-decoration: none; }
+.matrix__id { justify-self: center; writing-mode: vertical-rl; transform: rotate(180deg); font: 11px/1 var(--mono); color: var(--muted); text-decoration: none; }
 .legend { display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: center; margin-top: 20px; font: 12px/1.4 var(--mono); color: var(--muted); }
 .legend span { display: inline-flex; align-items: center; gap: 6px; }
-.legend .cell { width: 8px; height: 16px; }
+.legend .cell { width: 8px; height: 16px; flex: none; }
 
 /* Case study */
 .study { display: flex; flex-wrap: wrap; gap: 40px 56px; align-items: start; }
@@ -281,7 +281,7 @@ a.matrix__lead:hover .matrix__name { color: var(--pass-text); }
   .lede { font-size: 18px; }
   .section { padding-bottom: 56px; }
   .study__text h3 { font-size: 30px; }
-  .matrix__lead { width: 124px; }
+  .matrix { --lead: 124px; --cell-min: 18px; }
   .matrix__name { font-size: 15px; }
   .kind { font-size: 10px; }
   .matrix__groups .matrix__lead, .matrix__ids .matrix__lead { background: transparent; }

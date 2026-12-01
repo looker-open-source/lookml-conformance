@@ -110,12 +110,13 @@ function renderMatrix(data, tools) {
   $("#results-title").textContent = `${tripped} of ${cases.length} rules trip up at least one tool`;
   $("#results-date").textContent = `released versions, scored ${data.date}`;
 
-  const width = (n) => `${n * 18 + (n - 1) * 3}px`;
+  const matrix = $("#matrix");
+  matrix.style.setProperty("--cases", String(cases.length));
   const groups = h("div", { class: "matrix__groups", "aria-hidden": "true" }, h("span", { class: "matrix__lead" }));
   for (let bucket = 0; bucket < 4; bucket++) {
     const n = order.filter((o) => o.bucket === bucket).length;
     if (!n) continue;
-    groups.append(h("span", { class: `matrix__group ${GROUP[bucket].cls ? `matrix__group--${GROUP[bucket].cls}` : ""}`, style: `width:${width(n)}` }, GROUP[bucket].label));
+    groups.append(h("span", { class: `matrix__group ${GROUP[bucket].cls ? `matrix__group--${GROUP[bucket].cls}` : ""}`, style: `grid-column:span ${n}` }, GROUP[bucket].label));
   }
   groups.append(h("span", { class: "matrix__score-head" }, "matches"));
 
