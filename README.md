@@ -80,7 +80,7 @@ Defects found with the suite and fixed in the tools themselves:
 | node-lookml-parser | [#46](https://github.com/fabio-looker/node-lookml-parser/pull/46): field `filters` stay additive under refinement | r09 | Merged, released in 9.3.1 |
 | node-lookml-parser | [#47](https://github.com/fabio-looker/node-lookml-parser/pull/47): project wildcards do not reach imported projects | i05 | Merged, released in 9.3.1 |
 | node-lookml-parser | [#49](https://github.com/fabio-looker/node-lookml-parser/pull/49): `extends` stays additive, root `$name` kept across refinements | extends | Merged 2026-10-27, released in 9.3.1 |
-| node-lookml-parser | [#48](https://github.com/fabio-looker/node-lookml-parser/pull/48) | p03 | Open |
+| node-lookml-parser | [#48](https://github.com/fabio-looker/node-lookml-parser/pull/48): preserve declarations named `errors` or `info` | p03 | Open (deferred for v10) |
 | OpenMetadata | [#35773](https://github.com/open-metadata/OpenMetadata/pull/35773) (fixes [#35684](https://github.com/open-metadata/OpenMetadata/issues/35684)): refinements no longer create phantom `+view` models | refinements | Merged 2026-10-26 |
 | DataHub | [#20583](https://github.com/datahub-project/datahub/pull/20583) (for [#20582](https://github.com/datahub-project/datahub/issues/20582)): refinement and include resolution | refinements, includes | In review |
 | Dagster | [#34354](https://github.com/dagster-io/dagster/pull/34354): derived tables keep the tables their SQL reads | l03 | In review |
